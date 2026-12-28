@@ -228,6 +228,25 @@ bunzip2 -kc core-image-base-raspberrypi5.rootfs.wic.bz2 \
 fdisk -l core-image-base-rpi5-inspect.wic
 rm core-image-base-rpi5-inspect.wic
 
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ df -h .
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme1n1p2  916G  240G  630G  28% /
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ bunzip2 -kc core-image-base-raspberrypi5.rootfs.wic.bz2     > core-image-base-rpi5-inspect.wic
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ fdisk -l core-image-base-rpi5-inspect.wic
+Disk core-image-base-rpi5-inspect.wic: 10.53 GiB, 11309520896 bytes, 22088908 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x076c4a2a
+
+Device                            Boot  Start      End  Sectors  Size Id Type
+core-image-base-rpi5-inspect.wic1 *      8192   274431   266240  130M  c W95 FAT32 (LBA)
+core-image-base-rpi5-inspect.wic2      278528 22088907 21810380 10.4G 83 Linux
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ rm core-image-base-rpi5-inspect.wic
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ 
+
+
 
 --------------------------------------------------------------------------------------
 
