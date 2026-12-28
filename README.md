@@ -153,6 +153,8 @@ ls -lh
 find . -maxdepth 1 -name "*.wic.bz2" -printf "%f\n"
 ls -lh *.wic.bz2
 bzip2 -tv *.wic.bz2
+ls -lh core-image-base-raspberrypi5.rootfs.wic.bz2
+bzip2 -dc core-image-base-raspberrypi5.rootfs.wic.bz2 | wc -c
 
 STEP 8: Flash Yocto Linux to a MicroSD Card
 Insert the microSD card and execute:
@@ -220,11 +222,12 @@ df -h
 echo "========== ETHERNET =========="
 cat /sys/class/net/eth0/carrier
 
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake -e core-image-base | grep '^IMAGE_ROOTFS_SIZE='
-bitbake -e core-image-base | grep '^IMAGE_OVERHEAD_FACTOR='
-IMAGE_ROOTFS_SIZE="8388608"
-IMAGE_OVERHEAD_FACTOR="1.0"
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ 
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ ls -lh core-image-base-raspberrypi5.rootfs.wic.bz2
+lrwxrwxrwx 2 ranganadh ranganadh 58 Dec 28 22:34 core-image-base-raspberrypi5.rootfs.wic.bz2 -> core-image-base-raspberrypi5.rootfs-20261228170331.wic.bz2
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ bzip2 -dc core-image-base-raspberrypi5.rootfs.wic.bz2 | wc -c
+11309520896
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ 
+
 
 --------------------------------------------------------------------------------------
 
