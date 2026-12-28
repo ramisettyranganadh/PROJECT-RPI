@@ -113,11 +113,14 @@ MACHINE = "raspberrypi5"
 # Raspberry Pi 5 configuration
 INIT_MANAGER = "systemd"
 # Generate a bootable disk image
-IMAGE_FSTYPES:append = " wic.bz2"
+#IMAGE_FSTYPES:append = " wic.bz2"
 # Build parallelism
 BB_NUMBER_THREADS = "16"
 PARALLEL_MAKE = "-j 16"
 LICENSE_FLAGS_ACCEPTED:append = " synaptics-killswitch"
+BB_GENERATE_MIRROR_TARBALLS = "1"
+SOURCE_MIRROR_URL ?= "http://yoctoproject.org"
+INHERIT += "own-mirrors"
 
 SHELL>
 bitbake-layers add-layer ../meta-raspberrypi
