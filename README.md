@@ -68,6 +68,41 @@ for tool in git gcc make python3 tar wget gawk \
     fi
 done
 
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ ./dependency.sh
+========== UBUNTU VERSION ==========
+No LSB modules are available.
+Distributor ID:	Ubuntu
+Description:	Ubuntu 24.04.5 LTS
+Release:	24.04
+Codename:	noble
+========== CPU ARCHITECTURE ==========
+x86_64
+========== CPU CORES ==========
+24
+========== MEMORY ==========
+               total        used        free      shared  buff/cache   available
+Mem:            62Gi       4.7Gi        12Gi       153Mi        45Gi        57Gi
+Swap:             0B          0B          0B
+========== DISK SPACE ==========
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme1n1p2  916G  171G  699G  20% /
+========== GIT VERSION ==========
+git version 2.43.0
+[PASS] git
+[PASS] gcc
+[PASS] make
+[PASS] python3
+[PASS] tar
+[PASS] wget
+[PASS] gawk
+[PASS] diffstat
+[PASS] chrpath
+[PASS] socat
+[PASS] cpio
+[PASS] unzip
+[PASS] zstd
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$
+
 --------------------------------------------------------------------------------------
 
 https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html
