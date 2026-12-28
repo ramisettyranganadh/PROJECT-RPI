@@ -21,6 +21,59 @@ df -h ~
 echo "========== GIT VERSION =========="
 git --version
 
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ lsb_release -a
+No LSB modules are available.
+Distributor ID:	Ubuntu
+Description:	Ubuntu 24.04.5 LTS
+Release:	24.04
+Codename:	noble
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ uname -m
+x86_64
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ free - h
+
+Usage:
+ free [options]
+
+Options:
+ -b, --bytes         show output in bytes
+     --kilo          show output in kilobytes
+     --mega          show output in megabytes
+     --giga          show output in gigabytes
+     --tera          show output in terabytes
+     --peta          show output in petabytes
+ -k, --kibi          show output in kibibytes
+ -m, --mebi          show output in mebibytes
+ -g, --gibi          show output in gibibytes
+     --tebi          show output in tebibytes
+     --pebi          show output in pebibytes
+ -h, --human         show human-readable output
+     --si            use powers of 1000 not 1024
+ -l, --lohi          show detailed low and high memory statistics
+ -L, --line          show output on a single line
+ -t, --total         show total for RAM + swap
+ -v, --committed     show committed memory and commit limit
+ -s N, --seconds N   repeat printing every N seconds
+ -c N, --count N     repeat printing N times, then exit
+ -w, --wide          wide output
+
+     --help     display this help and exit
+ -V, --version  output version information and exit
+
+For more details see free(1).
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:            62Gi       4.7Gi        12Gi       152Mi        45Gi        57Gi
+Swap:             0B          0B          0B
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ df -h ~
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme1n1p2  916G  171G  699G  20% /
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ nproc
+24
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ git --version
+git version 2.43.0
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ 
+--------------------------------------------------------------------------------------
+
 https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html
 
 Setup: https://www.youtube.com/watch?v=VH4y-wBOCPk
