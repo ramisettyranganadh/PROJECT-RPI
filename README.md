@@ -222,11 +222,11 @@ df -h
 echo "========== ETHERNET =========="
 cat /sys/class/net/eth0/carrier
 
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ ls -lh core-image-base-raspberrypi5.rootfs.wic.bz2
-lrwxrwxrwx 2 ranganadh ranganadh 58 Dec 28 22:34 core-image-base-raspberrypi5.rootfs.wic.bz2 -> core-image-base-raspberrypi5.rootfs-20261228170331.wic.bz2
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ bzip2 -dc core-image-base-raspberrypi5.rootfs.wic.bz2 | wc -c
-11309520896
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ 
+df -h .
+bunzip2 -kc core-image-base-raspberrypi5.rootfs.wic.bz2 \
+    > core-image-base-rpi5-inspect.wic
+fdisk -l core-image-base-rpi5-inspect.wic
+rm core-image-base-rpi5-inspect.wic
 
 
 --------------------------------------------------------------------------------------
