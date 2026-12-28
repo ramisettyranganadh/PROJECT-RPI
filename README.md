@@ -214,6 +214,16 @@ df -h
 echo "========== ETHERNET =========="
 cat /sys/class/net/eth0/carrier
 
+cd ~/Ranganadh/Yocto/PROJECT-RPI
+source poky/oe-init-build-env build-rpi5
+vi conf/local.conf
+# Root filesystem size: 8 GiB
+IMAGE_ROOTFS_SIZE = "8388608"
+# Root filesystem overhead
+IMAGE_OVERHEAD_FACTOR = "1.0"
+bitbake -e core-image-base | grep '^IMAGE_ROOTFS_SIZE='
+bitbake -e core-image-base | grep '^IMAGE_OVERHEAD_FACTOR='
+
 --------------------------------------------------------------------------------------
 
 https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html
