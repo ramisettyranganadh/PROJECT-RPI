@@ -121,6 +121,10 @@ LICENSE_FLAGS_ACCEPTED:append = " synaptics-killswitch"
 BB_GENERATE_MIRROR_TARBALLS = "1"
 SOURCE_MIRROR_URL ?= "http://yoctoproject.org"
 INHERIT += "own-mirrors"
+# Root filesystem size: 8 GiB
+IMAGE_ROOTFS_SIZE = "8388608"
+# Root filesystem overhead
+IMAGE_OVERHEAD_FACTOR = "1.0"
 
 SHELL>
 bitbake-layers add-layer ../meta-raspberrypi
@@ -132,6 +136,8 @@ bitbake-layers show-layers
 bitbake -e core-image-base | grep '^MACHINE='
 bitbake -e core-image-base | grep '^INIT_MANAGER='
 bitbake -e core-image-base | grep '^IMAGE_FSTYPES='
+bitbake -e core-image-base | grep '^IMAGE_ROOTFS_SIZE='
+bitbake -e core-image-base | grep '^IMAGE_OVERHEAD_FACTOR='
 
 STEP 6: Build Your First Raspberry Pi 5 Linux OS
 bitbake -p
@@ -214,15 +220,11 @@ df -h
 echo "========== ETHERNET =========="
 cat /sys/class/net/eth0/carrier
 
-cd ~/Ranganadh/Yocto/PROJECT-RPI
-source poky/oe-init-build-env build-rpi5
-vi conf/local.conf
-# Root filesystem size: 8 GiB
-IMAGE_ROOTFS_SIZE = "8388608"
-# Root filesystem overhead
-IMAGE_OVERHEAD_FACTOR = "1.0"
-bitbake -e core-image-base | grep '^IMAGE_ROOTFS_SIZE='
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake -e core-image-base | grep '^IMAGE_ROOTFS_SIZE='
 bitbake -e core-image-base | grep '^IMAGE_OVERHEAD_FACTOR='
+IMAGE_ROOTFS_SIZE="8388608"
+IMAGE_OVERHEAD_FACTOR="1.0"
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ 
 
 --------------------------------------------------------------------------------------
 
