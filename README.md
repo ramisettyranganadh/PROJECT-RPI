@@ -71,7 +71,6 @@ done
 cd ~/Ranganadh/Yocto/PROJECT-RPI
 git clone -b scarthgap https://git.yoctoproject.org/poky
 ls -l poky
-cd poky
 
 SHELL>
 echo "========== POKY VERSION =========="
@@ -82,6 +81,49 @@ git -C poky log -1 --oneline
 
 echo "========== BUILD SCRIPT =========="
 ls -l poky/oe-init-build-env
+
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ git clone -b scarthgap https://git.yoctoproject.org/poky
+Cloning into 'poky'...
+remote: Enumerating objects: 718416, done.
+remote: Counting objects: 100% (1507/1507), done.
+remote: Compressing objects: 100% (686/686), done.
+remote: Total 718416 (delta 914), reused 1246 (delta 814), pack-reused 716909 (from 1)
+Receiving objects: 100% (718416/718416), 225.17 MiB | 10.70 MiB/s, done.
+Resolving deltas: 100% (523051/523051), done.
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ ls -l poky
+total 84
+drwxrwxr-x  6 ranganadh ranganadh  4096 Dec 28 19:10 bitbake
+drwxrwxr-x  4 ranganadh ranganadh  4096 Dec 28 19:10 contrib
+drwxrwxr-x 21 ranganadh ranganadh  4096 Dec 28 19:10 documentation
+-rw-rw-r--  1 ranganadh ranganadh   834 Dec 28 19:10 LICENSE
+-rw-rw-r--  1 ranganadh ranganadh 15394 Dec 28 19:10 LICENSE.GPL-2.0-only
+-rw-rw-r--  1 ranganadh ranganadh  1286 Dec 28 19:10 LICENSE.MIT
+-rw-rw-r--  1 ranganadh ranganadh  2186 Dec 28 19:10 MAINTAINERS.md
+-rw-rw-r--  1 ranganadh ranganadh   244 Dec 28 19:10 MEMORIAM
+drwxrwxr-x 21 ranganadh ranganadh  4096 Dec 28 19:10 meta
+drwxrwxr-x  5 ranganadh ranganadh  4096 Dec 28 19:10 meta-poky
+drwxrwxr-x 10 ranganadh ranganadh  4096 Dec 28 19:10 meta-selftest
+drwxrwxr-x  7 ranganadh ranganadh  4096 Dec 28 19:10 meta-skeleton
+drwxrwxr-x  8 ranganadh ranganadh  4096 Dec 28 19:10 meta-yocto-bsp
+-rwxrwxr-x  1 ranganadh ranganadh  1488 Dec 28 19:10 oe-init-build-env
+lrwxrwxrwx  1 ranganadh ranganadh    33 Dec 28 19:10 README.hardware.md -> meta-yocto-bsp/README.hardware.md
+lrwxrwxrwx  1 ranganadh ranganadh    14 Dec 28 19:10 README.md -> README.poky.md
+-rw-rw-r--  1 ranganadh ranganadh  1034 Dec 28 19:10 README.OE-Core.md
+lrwxrwxrwx  1 ranganadh ranganadh    24 Dec 28 19:10 README.poky.md -> meta-poky/README.poky.md
+-rw-rw-r--  1 ranganadh ranganadh   529 Dec 28 19:10 README.qemu.md
+drwxrwxr-x 11 ranganadh ranganadh  4096 Dec 28 19:10 scripts
+-rw-rw-r--  1 ranganadh ranganadh  1064 Dec 28 19:10 SECURITY.md
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ cd poky
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/poky$ git -C poky branch --show-current
+fatal: cannot change to 'poky': No such file or directory
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/poky$ cd ..
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ git -C poky branch --show-current
+scarthgap
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ git -C poky log -1 --oneline
+682da15add (HEAD -> scarthgap, origin/scarthgap) ref-manual/variables.rst: SRC_URI: fix intro phrases to bullet points
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ ls -l poky/oe-init-build-env
+-rwxrwxr-x 1 ranganadh ranganadh 1488 Dec 28 19:10 poky/oe-init-build-env
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ 
 
 --------------------------------------------------------------------------------------
 
