@@ -117,6 +117,7 @@ IMAGE_FSTYPES:append = " wic.bz2"
 # Build parallelism
 BB_NUMBER_THREADS = "16"
 PARALLEL_MAKE = "-j 16"
+LICENSE_FLAGS_ACCEPTED:append = " synaptics-killswitch"
 
 SHELL>
 bitbake-layers add-layer ../meta-raspberrypi
@@ -128,36 +129,6 @@ bitbake-layers show-layers
 bitbake -e core-image-base | grep '^MACHINE='
 bitbake -e core-image-base | grep '^INIT_MANAGER='
 bitbake -e core-image-base | grep '^IMAGE_FSTYPES='
-
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake-layers show-layers
-NOTE: Starting bitbake server...
-layer                 path                                                                    priority
-========================================================================================================
-core                  /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/poky/meta                   5
-yocto                 /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/poky/meta-poky              5
-yoctobsp              /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/poky/meta-yocto-bsp         5
-raspberrypi           /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/meta-raspberrypi            9
-openembedded-layer    /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/meta-openembedded/meta-oe   5
-meta-python           /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/meta-openembedded/meta-python  5
-networking-layer      /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/meta-openembedded/meta-networking  5
-multimedia-layer      /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/meta-openembedded/meta-multimedia  5
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake -e core-image-base | grep '^MACHINE='
-ERROR: Nothing RPROVIDES 'linux-firmware-rpidistro-bcm43455' (but /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/poky/meta/recipes-core/packagegroups/packagegroup-base.bb RDEPENDS on or otherwise requires it)
-linux-firmware-rpidistro RPROVIDES linux-firmware-rpidistro-bcm43455 but was skipped: Has a restricted license 'synaptics-killswitch' which is not listed in your LICENSE_FLAGS_ACCEPTED.
-ERROR: Required build target 'core-image-base' has no buildable providers.
-Missing or unbuildable dependency chain was: ['core-image-base', 'packagegroup-base-extended', 'linux-firmware-rpidistro-bcm43455']
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake -e core-image-base | grep '^INIT_MANAGER='
-ERROR: Nothing RPROVIDES 'linux-firmware-rpidistro-bcm43456' (but /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/poky/meta/recipes-core/packagegroups/packagegroup-base.bb RDEPENDS on or otherwise requires it)
-linux-firmware-rpidistro RPROVIDES linux-firmware-rpidistro-bcm43456 but was skipped: Has a restricted license 'synaptics-killswitch' which is not listed in your LICENSE_FLAGS_ACCEPTED.
-ERROR: Required build target 'core-image-base' has no buildable providers.
-Missing or unbuildable dependency chain was: ['core-image-base', 'packagegroup-base-extended', 'linux-firmware-rpidistro-bcm43456']
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake -e core-image-base | grep '^IMAGE_FSTYPES='
-ERROR: Nothing RPROVIDES 'linux-firmware-rpidistro-bcm43456' (but /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/poky/meta/recipes-core/packagegroups/packagegroup-base.bb RDEPENDS on or otherwise requires it)
-linux-firmware-rpidistro RPROVIDES linux-firmware-rpidistro-bcm43456 but was skipped: Has a restricted license 'synaptics-killswitch' which is not listed in your LICENSE_FLAGS_ACCEPTED.
-ERROR: Required build target 'core-image-base' has no buildable providers.
-Missing or unbuildable dependency chain was: ['core-image-base', 'packagegroup-base-extended', 'linux-firmware-rpidistro-bcm43456']
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ 
-
 
 --------------------------------------------------------------------------------------
 
