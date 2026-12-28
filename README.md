@@ -168,35 +168,6 @@ sync
 lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS /dev/sda
 udisksctl power-off -b /dev/sda
 
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ lsblk -o NAME,SIZE,MODEL,TRAN,TYPE,MOUNTPOINTS /dev/sda
-NAME    SIZE MODEL            TRAN TYPE MOUNTPOINTS
-sda    29.5G Power Saving USB usb  disk 
-├─sda1  512M                       part /media/ranganadh/bootfs
-└─sda2   29G                       part /media/ranganadh/rootfs
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ sudo umount /dev/sda1
-sudo umount /dev/sda2
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ sudo umount /dev/sda1
-umount: /dev/sda1: not mounted.
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ sudo umount /dev/sda2
-umount: /dev/sda2: not mounted.
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ sudo bmaptool copy \
-    --bmap core-image-base-raspberrypi5.rootfs.wic.bmap \
-    core-image-base-raspberrypi5.rootfs.wic.bz2 \
-    /dev/sda
-bmaptool: info: block map format version 2.0
-bmaptool: info: 106701 blocks of size 4096 (416.8 MiB), mapped 50092 blocks (195.7 MiB or 46.9%)
-bmaptool: info: copying image 'core-image-base-raspberrypi5.rootfs.wic.bz2' to block device '/dev/sda' using bmap file 'core-image-base-raspberrypi5.rootfs.wic.bmap'
-bmaptool: info: 100% copied
-bmaptool: info: synchronizing '/dev/sda'
-bmaptool: info: copying time: 13.4s, copying speed 14.7 MiB/sec
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ sync
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS /dev/sda
-NAME     SIZE FSTYPE LABEL MOUNTPOINTS
-sda     29.5G              
-├─sda1   130M vfat   boot  
-└─sda2 280.8M ext4   root  
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ lsblk -o NAME,MOUNTPOINT,SIZE,MODEL
-
 After flashing succeeds:
 Safely eject the microSD card.
 Insert it into the Raspberry Pi 5.
@@ -204,6 +175,44 @@ Connect the HDMI monitor.
 Connect the USB keyboard.
 Connect Ethernet if available.
 Connect the Raspberry Pi 5 power supply.
+
+STEP 9: Raspberry Pi 5 Boot Verification
+
+Poky (Yocto Project Reference Distro) 10.22 raspberrypi5 tty1
+
+raspberrypi5 login: root
+
+echo "========== KERNEL =========="
+uname -a
+echo "========== ARCHITECTURE =========="
+uname -m
+echo "========== OS =========="
+cat /etc/os-release
+echo "========== MEMORY =========="
+free -h
+echo "========== STORAGE =========="
+lsblk
+echo "========== SYSTEMD =========="
+systemctl is-system-running
+echo "========== NETWORK =========="
+ip addr
+echo "========== BOOT ERRORS =========="
+journalctl -b -p err --no-pager
+
+echo "========== DEVICE GROUPS =========="
+grep -E '^(i2c|spi|gpio):' /etc/group
+echo "========== DRM DEVICES =========="
+ls -l /dev/dri/
+echo "========== FRAMEBUFFER =========="
+ls -l /dev/fb*
+echo "========== FAILED SERVICES =========="
+systemctl --failed
+echo "========== STORAGE =========="
+cat /proc/partitions
+echo "========== ROOT FILESYSTEM =========="
+df -h
+echo "========== ETHERNET =========="
+cat /sys/class/net/eth0/carrier
 
 --------------------------------------------------------------------------------------
 
