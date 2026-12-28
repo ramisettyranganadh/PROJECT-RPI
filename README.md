@@ -103,39 +103,31 @@ ls meta-raspberrypi/conf/machine/ | grep raspberrypi5
 raspberrypi5.conf
 MACHINE = "raspberrypi5"
 
-dependency.sh  meta-application  meta-dataloader  meta-platform  poky  README.md  ToolsInstallations
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ git clone -b scarthgap \
-https://github.com/agherzan/meta-raspberrypi.git
-Cloning into 'meta-raspberrypi'...
-remote: Enumerating objects: 13378, done.
-remote: Counting objects: 100% (2558/2558), done.
-remote: Compressing objects: 100% (1097/1097), done.
-remote: Total 13378 (delta 1842), reused 1507 (delta 1455), pack-reused 10820 (from 3)
-Receiving objects: 100% (13378/13378), 4.36 MiB | 5.82 MiB/s, done.
-Resolving deltas: 100% (7444/7444), done.
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ git clone -b scarthgap \
-https://github.com/openembedded/meta-openembedded.git
-Cloning into 'meta-openembedded'...
-remote: Enumerating objects: 361210, done.
-remote: Counting objects: 100% (9624/9624), done.
-remote: Compressing objects: 100% (1933/1933), done.
-remote: Total 361210 (delta 8279), reused 8210 (delta 7660), pack-reused 351586 (from 2)
-Receiving objects: 100% (361210/361210), 103.05 MiB | 10.30 MiB/s, done.
-Resolving deltas: 100% (220983/220983), done.
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ git -C meta-raspberrypi branch --show-current
-git -C meta-raspberrypi log -1 --oneline
-scarthgap
-6c594d1 (HEAD -> scarthgap, origin/scarthgap) rpi-eeprom: Update to v2025.07.17-2712
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ git -C meta-openembedded branch --show-current
-git -C meta-openembedded log -1 --oneline
-scarthgap
-4cfdccb464 (HEAD -> scarthgap, origin/scarthgap) ttf-noto-emoji: disable git LFS fetching
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ ls meta-raspberrypi/conf/machine/ | grep raspberrypi5
-raspberrypi5.conf
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ 
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ ls
-dependency.sh  meta-application  meta-dataloader  meta-openembedded  meta-platform  meta-raspberrypi  poky  README.md  ToolsInstallations
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ 
+STEP 5: Initialize the Yocto Build Environment
+cd ~/Ranganadh/Yocto/PROJECT-RPI
+source poky/oe-init-build-env build-rpi5
+nano conf/local.conf
+
+Update or Add the below at the end of the File:
+MACHINE = "raspberrypi5"
+# Raspberry Pi 5 configuration
+INIT_MANAGER = "systemd"
+# Generate a bootable disk image
+IMAGE_FSTYPES:append = " wic.bz2"
+# Build parallelism
+BB_NUMBER_THREADS = "16"
+PARALLEL_MAKE = "-j 16"
+
+SHELL>
+bitbake-layers add-layer ../meta-raspberrypi
+bitbake-layers add-layer ../meta-openembedded/meta-oe
+bitbake-layers add-layer ../meta-openembedded/meta-python
+bitbake-layers add-layer ../meta-openembedded/meta-networking
+bitbake-layers add-layer ../meta-openembedded/meta-multimedia
+bitbake-layers show-layers
+bitbake -e core-image-base | grep '^MACHINE='
+bitbake -e core-image-base | grep '^INIT_MANAGER='
+bitbake -e core-image-base | grep '^IMAGE_FSTYPES='
 
 --------------------------------------------------------------------------------------
 
