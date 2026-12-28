@@ -141,6 +141,36 @@ ls -lh tmp/deploy/images/raspberrypi5/
 if fail:
 bitbake core-image-base 2>&1 | tee build-rpi5.log
 
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake core-image-base
+Loading cache: 100% |############################################################################################################| Time: 0:00:00
+Loaded 4763 entries from dependency cache.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.8.1"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "aarch64-poky-linux"
+MACHINE              = "raspberrypi5"
+DISTRO               = "poky"
+DISTRO_VERSION       = "5.0.22"
+TUNE_FEATURES        = "aarch64 crypto cortexa76"
+TARGET_FPU           = ""
+meta                 
+meta-poky            
+meta-yocto-bsp       = "scarthgap:682da15addebe9292c26e9d0f3877fd2712fa7b5"
+meta-raspberrypi     = "scarthgap:6c594d124ffb271742df6d846f7cea64962f1b45"
+meta-oe              
+meta-python          
+meta-networking      
+meta-multimedia      = "scarthgap:4cfdccb464215941c86909ed2539908d6e264adb"
+
+Sstate summary: Wanted 0 Local 0 Mirrors 0 Missed 0 Current 2596 (0% match, 100% complete)############################           | ETA:  0:00:00
+Initialising tasks: 100% |#######################################################################################################| Time: 0:00:01
+NOTE: Executing Tasks
+NOTE: Tasks Summary: Attempted 5389 tasks of which 5389 didn't need to be rerun and all succeeded.
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ 
+
 --------------------------------------------------------------------------------------
 
 https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html
