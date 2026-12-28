@@ -130,13 +130,13 @@ bitbake -e core-image-base | grep '^MACHINE='
 bitbake -e core-image-base | grep '^INIT_MANAGER='
 bitbake -e core-image-base | grep '^IMAGE_FSTYPES='
 
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake -e core-image-base | grep '^MACHINE='
-MACHINE="raspberrypi5"
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake -e core-image-base | grep '^INIT_MANAGER='
-INIT_MANAGER="systemd"
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake -e core-image-base | grep '^IMAGE_FSTYPES='
-IMAGE_FSTYPES="tar.bz2 ext3 wic.bz2 wic.bmap wic.bz2"
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ 
+STEP 6: Build Your First Raspberry Pi 5 Linux OS
+bitbake -p
+bitbake core-image-base
+if pass:
+ls -lh tmp/deploy/images/raspberrypi5/
+if fail:
+bitbake core-image-base 2>&1 | tee build-rpi5.log
 
 --------------------------------------------------------------------------------------
 
