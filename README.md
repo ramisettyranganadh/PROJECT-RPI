@@ -166,6 +166,36 @@ sudo bmaptool copy \
     /dev/sda
 sync
 lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS /dev/sda
+udisksctl power-off -b /dev/sda
+
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ lsblk -o NAME,SIZE,MODEL,TRAN,TYPE,MOUNTPOINTS /dev/sda
+NAME    SIZE MODEL            TRAN TYPE MOUNTPOINTS
+sda    29.5G Power Saving USB usb  disk 
+├─sda1  512M                       part /media/ranganadh/bootfs
+└─sda2   29G                       part /media/ranganadh/rootfs
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ sudo umount /dev/sda1
+sudo umount /dev/sda2
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ sudo umount /dev/sda1
+umount: /dev/sda1: not mounted.
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ sudo umount /dev/sda2
+umount: /dev/sda2: not mounted.
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ sudo bmaptool copy \
+    --bmap core-image-base-raspberrypi5.rootfs.wic.bmap \
+    core-image-base-raspberrypi5.rootfs.wic.bz2 \
+    /dev/sda
+bmaptool: info: block map format version 2.0
+bmaptool: info: 106701 blocks of size 4096 (416.8 MiB), mapped 50092 blocks (195.7 MiB or 46.9%)
+bmaptool: info: copying image 'core-image-base-raspberrypi5.rootfs.wic.bz2' to block device '/dev/sda' using bmap file 'core-image-base-raspberrypi5.rootfs.wic.bmap'
+bmaptool: info: 100% copied
+bmaptool: info: synchronizing '/dev/sda'
+bmaptool: info: copying time: 13.4s, copying speed 14.7 MiB/sec
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ sync
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS /dev/sda
+NAME     SIZE FSTYPE LABEL MOUNTPOINTS
+sda     29.5G              
+├─sda1   130M vfat   boot  
+└─sda2 280.8M ext4   root  
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ lsblk -o NAME,MOUNTPOINT,SIZE,MODEL
 
 After flashing succeeds:
 Safely eject the microSD card.
