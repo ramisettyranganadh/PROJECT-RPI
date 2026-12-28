@@ -151,51 +151,29 @@ bzip2 -tv *.wic.bz2
 STEP 8: Flash Yocto Linux to a MicroSD Card
 Insert the microSD card and execute:
 lsblk -o NAME,SIZE,MODEL,TRAN,TYPE,MOUNTPOINTS
+sudo apt update
+sudo apt install -y bmap-tools
 command -v bmaptool
-if not installed:
-sudo apt install bmap-tools
+bmaptool --version
 
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ lsblk -o NAME,SIZE,MODEL,TRAN,TYPE,MOUNTPOINTS
-NAME          SIZE MODEL                      TRAN   TYPE MOUNTPOINTS
-loop0           4K                                   loop /snap/bare/5
-loop1         105M                                   loop /snap/core/17272
-loop2       105.2M                                   loop /snap/core/17292
-loop3          74M                                   loop /snap/core22/2955
-loop4          74M                                   loop /snap/core22/3177
-loop5        66.8M                                   loop /snap/core24/2124
-loop6        66.8M                                   loop /snap/core24/2322
-loop7       262.3M                                   loop /snap/firefox/9036
-loop8        12.8M                                   loop /snap/firmware-updater/293
-loop9        12.7M                                   loop /snap/firmware-updater/262
-loop10      531.5M                                   loop /snap/gnome-42-2204/263
-loop11      516.2M                                   loop /snap/gnome-42-2204/226
-loop12      287.3M                                   loop /snap/firefox/9372
-loop13      615.3M                                   loop /snap/gnome-46-2404/168
-loop14        616M                                   loop /snap/gnome-46-2404/188
-loop15       91.7M                                   loop /snap/gtk-common-themes/1535
-loop17        402M                                   loop /snap/mesa-2404/1839
-loop18       12.2M                                   loop /snap/snap-store/1216
-loop19       44.7M                                   loop /snap/snapd/28254
-loop20       32.5M                                   loop /snap/snapd/28332
-loop21        576K                                   loop /snap/snapd-desktop-integration/315
-loop22        828K                                   loop /snap/snapd-desktop-integration/391
-loop23      222.9M                                   loop /snap/thunderbird/1294
-loop24        230M                                   loop /snap/thunderbird/1359
-loop25       11.9M                                   loop /snap/snap-store/1522
-sda          29.5G Power Saving USB           usb    disk 
-├─sda1        512M                                   part /media/ranganadh/bootfs
-└─sda2         29G                                   part /media/ranganadh/rootfs
-nvme0n1     953.9G SAMSUNG MZVLC1T0HFLU-00BL2 nvme   disk 
-├─nvme0n1p1   260M                            nvme   part /boot/efi
-├─nvme0n1p2    16M                            nvme   part 
-├─nvme0n1p3 701.6G                            nvme   part 
-├─nvme0n1p4   250G                            nvme   part 
-└─nvme0n1p5     2G                            nvme   part 
-nvme1n1     931.5G CT1000E100SSD8             nvme   disk 
-├─nvme1n1p1   487M                            nvme   part 
-└─nvme1n1p2   931G                            nvme   part /
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ command -v bmaptool
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ 
+ls -lh core-image-base-raspberrypi5.rootfs.wic.*
+lsblk -o NAME,SIZE,MODEL,TRAN,TYPE,MOUNTPOINTS /dev/sda
+sudo umount /dev/sda1
+sudo umount /dev/sda2
+sudo bmaptool copy \
+    --bmap core-image-base-raspberrypi5.rootfs.wic.bmap \
+    core-image-base-raspberrypi5.rootfs.wic.bz2 \
+    /dev/sda
+sync
+lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS /dev/sda
+
+After flashing succeeds:
+Safely eject the microSD card.
+Insert it into the Raspberry Pi 5.
+Connect the HDMI monitor.
+Connect the USB keyboard.
+Connect Ethernet if available.
+Connect the Raspberry Pi 5 power supply.
 
 --------------------------------------------------------------------------------------
 
