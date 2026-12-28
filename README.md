@@ -1,6 +1,26 @@
 
 # PROJECT-RPI
 
+SHELL>
+
+echo "========== UBUNTU VERSION =========="
+lsb_release -a
+
+echo "========== CPU ARCHITECTURE =========="
+uname -m
+
+echo "========== CPU CORES =========="
+nproc
+
+echo "========== MEMORY =========="
+free -h
+
+echo "========== DISK SPACE =========="
+df -h ~
+
+echo "========== GIT VERSION =========="
+git --version
+
 https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html
 
 Setup: https://www.youtube.com/watch?v=VH4y-wBOCPk
