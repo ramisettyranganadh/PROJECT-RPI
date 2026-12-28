@@ -148,6 +148,17 @@ find . -maxdepth 1 -name "*.wic.bz2" -printf "%f\n"
 ls -lh *.wic.bz2
 bzip2 -tv *.wic.bz2
 
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ find . -maxdepth 1 -name "*.wic.bz2" -printf "%f\n"
+core-image-base-raspberrypi5.rootfs.wic.bz2
+core-image-base-raspberrypi5.rootfs-20261228144433.wic.bz2
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ ls -lh *.wic.bz2
+-rw-r--r-- 2 ranganadh ranganadh 78M Dec 28 20:34 core-image-base-raspberrypi5.rootfs-20261228144433.wic.bz2
+lrwxrwxrwx 2 ranganadh ranganadh  58 Dec 28 20:34 core-image-base-raspberrypi5.rootfs.wic.bz2 -> core-image-base-raspberrypi5.rootfs-20261228144433.wic.bz2
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ bzip2 -tv *.wic.bz2
+  core-image-base-raspberrypi5.rootfs-20261228144433.wic.bz2: ok
+  core-image-base-raspberrypi5.rootfs.wic.bz2:                ok
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ 
+
 --------------------------------------------------------------------------------------
 
 https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html
