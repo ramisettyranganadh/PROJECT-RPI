@@ -312,6 +312,25 @@ journalctl -u system-manager -b --no-pager
 
 cd ~/Ranganadh/Yocto/PROJECT-RPI
 ls -l meta-platform/recipes-platform/system-manager/files/
+tree meta-platform/
+
+meta-platform/
+├── conf
+│   └── layer.conf
+├── COPYING.MIT
+├── README
+└── recipes-platform
+    └── system-manager
+        ├── files
+        │   ├── communication_manager.cpp
+        │   ├── communication_manager.h
+        │   ├── health_monitor.cpp
+        │   ├── health_monitor.h
+        │   ├── post_manager.cpp
+        │   ├── post_manager.h
+        │   ├── system-manager.cpp
+        │   └── system-manager.service
+        └── system-manager_1.0.bb
 
 ip link show eth0
 cat /sys/class/net/eth0/carrier
