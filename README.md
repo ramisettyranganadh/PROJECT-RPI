@@ -248,94 +248,15 @@ do
     fi
 done
 
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ ls -ld meta-platform meta-bootloader meta-dataloader meta-application
-drwxrwxr-x 4 ranganadh ranganadh 4096 Dec 28 18:41 meta-application
-drwxrwxr-x 4 ranganadh ranganadh 4096 Dec 28 23:22 meta-bootloader
-drwxrwxr-x 4 ranganadh ranganadh 4096 Dec 28 18:41 meta-dataloader
-drwxrwxr-x 5 ranganadh ranganadh 4096 Dec 28 18:41 meta-platform
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ vi platform.sh
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ ./platform.sh
-bash: ./platform.sh: Permission denied
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ chmod +x platform.sh
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ ./platform.sh
-========== meta-platform ==========
-meta-platform/conf/layer.conf
-meta-platform/COPYING.MIT
-meta-platform/README
-meta-platform/recipes-core/images/raspberrypi3-wifi-image.bb
-meta-platform/recipes-example/example/example_0.1.bb
-========== meta-bootloader ==========
-meta-bootloader/conf/layer.conf
-meta-bootloader/COPYING.MIT
-meta-bootloader/README
-meta-bootloader/recipes-example/example/example_0.1.bb
-========== meta-dataloader ==========
-meta-dataloader/conf/layer.conf
-meta-dataloader/COPYING.MIT
-meta-dataloader/README
-meta-dataloader/recipes-example/example/example_0.1.bb
-========== meta-application ==========
-meta-application/conf/layer.conf
-meta-application/COPYING.MIT
-meta-application/README
-meta-application/recipes-example/example/example_0.1.bb
-========== meta-platform ==========
-# We have a conf and classes directory, add to BBPATH
-BBPATH .= ":${LAYERDIR}"
-
-# We have recipes-* directories, add to BBFILES
-BBFILES += "${LAYERDIR}/recipes-*/*/*.bb \
-            ${LAYERDIR}/recipes-*/*/*.bbappend"
-
-BBFILE_COLLECTIONS += "meta-platform"
-BBFILE_PATTERN_meta-platform = "^${LAYERDIR}/"
-BBFILE_PRIORITY_meta-platform = "6"
-
-LAYERDEPENDS_meta-platform = "core"
-LAYERSERIES_COMPAT_meta-platform = "scarthgap"
-========== meta-bootloader ==========
-# We have a conf and classes directory, add to BBPATH
-BBPATH .= ":${LAYERDIR}"
-
-# We have recipes-* directories, add to BBFILES
-BBFILES += "${LAYERDIR}/recipes-*/*/*.bb \
-            ${LAYERDIR}/recipes-*/*/*.bbappend"
-
-BBFILE_COLLECTIONS += "meta-bootloader"
-BBFILE_PATTERN_meta-bootloader = "^${LAYERDIR}/"
-BBFILE_PRIORITY_meta-bootloader = "6"
-
-LAYERDEPENDS_meta-bootloader = "core"
-LAYERSERIES_COMPAT_meta-bootloader = "scarthgap"
-========== meta-dataloader ==========
-# We have a conf and classes directory, add to BBPATH
-BBPATH .= ":${LAYERDIR}"
-
-# We have recipes-* directories, add to BBFILES
-BBFILES += "${LAYERDIR}/recipes-*/*/*.bb \
-            ${LAYERDIR}/recipes-*/*/*.bbappend"
-
-BBFILE_COLLECTIONS += "meta-dataloader"
-BBFILE_PATTERN_meta-dataloader = "^${LAYERDIR}/"
-BBFILE_PRIORITY_meta-dataloader = "6"
-
-LAYERDEPENDS_meta-dataloader = "core"
-LAYERSERIES_COMPAT_meta-dataloader = "scarthgap"
-========== meta-application ==========
-# We have a conf and classes directory, add to BBPATH
-BBPATH .= ":${LAYERDIR}"
-
-# We have recipes-* directories, add to BBFILES
-BBFILES += "${LAYERDIR}/recipes-*/*/*.bb \
-            ${LAYERDIR}/recipes-*/*/*.bbappend"
-
-BBFILE_COLLECTIONS += "meta-application"
-BBFILE_PATTERN_meta-application = "^${LAYERDIR}/"
-BBFILE_PRIORITY_meta-application = "6"
-
-LAYERDEPENDS_meta-application = "core"
-LAYERSERIES_COMPAT_meta-application = "scarthgap"
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ 
+cd ~/Ranganadh/Yocto/PROJECT-RPI
+source poky/oe-init-build-env build-rpi5
+bitbake-layers add-layer ../meta-platform
+bitbake-layers add-layer ../meta-bootloader
+bitbake-layers add-layer ../meta-dataloader
+bitbake-layers add-layer ../meta-application
+bitbake-layers show-layers
+bitbake -p
+bitbake -e core-image-base | grep -E '^(MACHINE|DISTRO|INIT_MANAGER|IMAGE_ROOTFS_SIZE)='
 
 --------------------------------------------------------------------------------------
 
