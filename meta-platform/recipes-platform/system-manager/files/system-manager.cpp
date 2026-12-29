@@ -3,6 +3,7 @@
 #include <atomic>
 #include <chrono>
 #include <thread>
+#include "post_manager.h"
 
 enum class SystemMode
 {
@@ -44,9 +45,9 @@ bool performInitialization()
     std::cout << "[SYSTEM] Initializing platform..."
               << std::endl;
 
-    // Initial placeholder check.
-    // Hardware diagnostics will be added later.
-    return true;
+    PostManager postManager;
+
+    return postManager.runAllTests();
 }
 
 int main()
