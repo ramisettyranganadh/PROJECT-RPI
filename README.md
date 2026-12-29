@@ -267,150 +267,111 @@ meta-platform/
         └── files/
             ├── system-manager.cpp
             └── system-manager.service
-nano meta-platform/recipes-platform/system-manager/files/system-manager.cpp
-#include <iostream>
-#include <csignal>
-#include <atomic>
-#include <chrono>
-#include <thread>
-
-enum class SystemMode
-{
-    INIT,
-    APPLICATION,
-    DATALOAD,
-    FAIL
-};
-
-static volatile std::sig_atomic_t running = 1;
-
-void signalHandler(int)
-{
-    running = 0;
-}
-
-const char* modeToString(SystemMode mode)
-{
-    switch (mode)
-    {
-        case SystemMode::INIT:
-            return "INIT";
-
-        case SystemMode::APPLICATION:
-            return "APPLICATION";
-
-        case SystemMode::DATALOAD:
-            return "DATALOAD";
-
-        case SystemMode::FAIL:
-            return "FAIL";
-    }
-
-    return "UNKNOWN";
-}
-
-bool performInitialization()
-{
-    std::cout << "[SYSTEM] Initializing platform..."
-              << std::endl;
-
-    // Initial placeholder check.
-    // Hardware diagnostics will be added later.
-    return true;
-}
-
-int main()
-{
-    std::signal(SIGTERM, signalHandler);
-    std::signal(SIGINT, signalHandler);
-
-    SystemMode currentMode = SystemMode::INIT;
-
-    std::cout << "[SYSTEM] System Manager started"
-              << std::endl;
-
-    std::cout << "[SYSTEM] Mode: "
-              << modeToString(currentMode)
-              << std::endl;
-
-    if (performInitialization())
-    {
-        currentMode = SystemMode::APPLICATION;
-    }
-    else
-    {
-        currentMode = SystemMode::FAIL;
-    }
-
-    std::cout << "[SYSTEM] Mode: "
-              << modeToString(currentMode)
-              << std::endl;
-
-    while (running)
-    {
-        std::this_thread::sleep_for(
-            std::chrono::seconds(1)
-        );
-    }
-
-    std::cout << "[SYSTEM] System Manager stopped"
-              << std::endl;
-
-    return 0;
-}
-
-nano meta-platform/recipes-platform/system-manager/files/system-manager.service
-[Unit]
-Description=Raspberry Pi 5 Platform System Manager
-After=multi-user.target
-
-[Service]
-Type=simple
-ExecStart=/usr/bin/system-manager
-Restart=on-failure
-RestartSec=2
-
-[Install]
-WantedBy=multi-user.target
-
-nano meta-platform/recipes-platform/system-manager/system-manager_1.0.bb
-SUMMARY = "Raspberry Pi 5 Platform System Manager"
-DESCRIPTION = "Platform initialization and operating mode management"
-LICENSE = "CLOSED"
-
-SRC_URI = " \
-    file://system-manager.cpp \
-    file://system-manager.service \
-"
-
-S = "${WORKDIR}"
-
-inherit systemd
-
-SYSTEMD_SERVICE:${PN} = "system-manager.service"
-SYSTEMD_AUTO_ENABLE = "enable"
-
-do_compile() {
-    ${CXX} ${CXXFLAGS} ${LDFLAGS} \
-        ${S}/system-manager.cpp \
-        -o system-manager
-}
-
-do_install() {
-    install -d ${D}${bindir}
-    install -m 0755 system-manager ${D}${bindir}/system-manager
-
-    install -d ${D}${systemd_system_unitdir}
-    install -m 0644 ${S}/system-manager.service \
-        ${D}${systemd_system_unitdir}/system-manager.service
-}
-
-FILES:${PN} += "${systemd_system_unitdir}/system-manager.service"
+vi meta-platform/recipes-platform/system-manager/files/system-manager.cpp
+vi meta-platform/recipes-platform/system-manager/files/system-manager.service
+vi meta-platform/recipes-platform/system-manager/system-manager_1.0.bb
 
 cd ~/Ranganadh/Yocto/PROJECT-RPI
 source poky/oe-init-build-env build-rpi5
 bitbake-layers show-recipes system-manager
 bitbake system-manager
+
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ vi meta-platform/recipes-platform/system-manager/files/system-manager.cpp
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ vi meta-platform/recipes-platform/system-manager/files/system-manager.service
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ vi meta-platform/recipes-platform/system-manager/system-manager_1.0.bb
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ source poky/oe-init-build-env build-rpi5
+This is the default build configuration for the Poky reference distribution.
+
+### Shell environment set up for builds. ###
+
+You can now run 'bitbake <target>'
+
+Common targets are:
+    core-image-minimal
+    core-image-full-cmdline
+    core-image-sato
+    core-image-weston
+    meta-toolchain
+    meta-ide-support
+
+You can also run generated qemu images with a command like 'runqemu qemux86-64'.
+
+Other commonly useful commands are:
+ - 'devtool' and 'recipetool' handle common recipe tasks
+ - 'bitbake-layers' handles common layer tasks
+ - 'oe-pkgdata-util' handles common target package tasks
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake-layers show-recipes system-manager
+NOTE: Starting bitbake server...
+Loading cache: 100% |############################################################################################################| Time: 0:00:00
+Loaded 4768 entries from dependency cache.
+Parsing recipes: 100% |##########################################################################################################| Time: 0:00:00
+Parsing of 2851 .bb files complete (2850 cached, 1 parsed). 4769 targets, 154 skipped, 0 masked, 0 errors.
+=== Matching recipes: ===
+system-manager:
+  meta-platform        1.0
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake system-manager
+Loading cache: 100% |############################################################################################################| Time: 0:00:00
+Loaded 4769 entries from dependency cache.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.8.1"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "aarch64-poky-linux"
+MACHINE              = "raspberrypi5"
+DISTRO               = "poky"
+DISTRO_VERSION       = "5.0.22"
+TUNE_FEATURES        = "aarch64 crypto cortexa76"
+TARGET_FPU           = ""
+meta                 
+meta-poky            
+meta-yocto-bsp       = "scarthgap:682da15addebe9292c26e9d0f3877fd2712fa7b5"
+meta-raspberrypi     = "scarthgap:6c594d124ffb271742df6d846f7cea64962f1b45"
+meta-oe              
+meta-python          
+meta-networking      
+meta-multimedia      = "scarthgap:4cfdccb464215941c86909ed2539908d6e264adb"
+meta-platform        
+meta-bootloader      
+meta-dataloader      
+meta-application     = "raspberrypi5:545eafcde85fe07251afeac0291dafed3578795c"
+
+Sstate summary: Wanted 10 Local 0 Mirrors 0 Missed 10 Current 271 (0% match, 96% complete)############################           | ETA:  0:00:00
+Initialising tasks: 100% |#######################################################################################################| Time: 0:00:00
+NOTE: Executing Tasks
+ERROR: PermissionError: [Errno 1] Operation not permitted
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/poky/bitbake/bin/bitbake-worker", line 278, in child
+    bb.utils.disable_network(uid, gid)
+  File "/home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/poky/bitbake/lib/bb/utils.py", line 1706, in disable_network
+    with open("/proc/self/uid_map", "w") as f:
+PermissionError: [Errno 1] Operation not permitted
+
+ERROR: PermissionError: [Errno 1] Operation not permitted
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/poky/bitbake/bin/bitbake-worker", line 278, in child
+    bb.utils.disable_network(uid, gid)
+  File "/home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/poky/bitbake/lib/bb/utils.py", line 1706, in disable_network
+    with open("/proc/self/uid_map", "w") as f:
+PermissionError: [Errno 1] Operation not permitted
+
+ERROR: Task (/home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/meta-platform/recipes-platform/system-manager/system-manager_1.0.bb:do_unpack) failed with exit code '1'
+ERROR: Task (/home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/meta-platform/recipes-platform/system-manager/system-manager_1.0.bb:do_prepare_recipe_sysroot) failed with exit code '1'
+NOTE: Tasks Summary: Attempted 840 tasks of which 836 didn't need to be rerun and 2 failed.
+
+Summary: 2 tasks failed:
+  /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/meta-platform/recipes-platform/system-manager/system-manager_1.0.bb:do_unpack
+  /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/meta-platform/recipes-platform/system-manager/system-manager_1.0.bb:do_prepare_recipe_sysroot
+Summary: There were 2 ERROR messages, returning a non-zero exit code.
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ 
+
 
 --------------------------------------------------------------------------------------
 
