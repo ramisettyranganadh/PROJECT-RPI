@@ -294,68 +294,21 @@ bitbake system-manager
 sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=1
 cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns
 
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-kernel.apparmor_restrict_unprivileged_userns = 0
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns
-0
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ source poky/oe-init-build-env build-rpi5
-This is the default build configuration for the Poky reference distribution.
+cd ~/Ranganadh/Yocto/PROJECT-RPI
+vi meta-platform/recipes-core/images/rpi5-platform-image.bb
+SUMMARY = "Custom Raspberry Pi 5 Platform Linux Image"
+DESCRIPTION = "Yocto Linux image with custom platform software"
 
-### Shell environment set up for builds. ###
+LICENSE = "MIT"
 
-You can now run 'bitbake <target>'
+require recipes-core/images/core-image-base.bb
 
-Common targets are:
-    core-image-minimal
-    core-image-full-cmdline
-    core-image-sato
-    core-image-weston
-    meta-toolchain
-    meta-ide-support
+IMAGE_INSTALL:append = " system-manager"
 
-You can also run generated qemu images with a command like 'runqemu qemux86-64'.
-
-Other commonly useful commands are:
- - 'devtool' and 'recipetool' handle common recipe tasks
- - 'bitbake-layers' handles common layer tasks
- - 'oe-pkgdata-util' handles common target package tasks
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake system-manager
-Loading cache: 100% |############################################################################################################| Time: 0:00:00
-Loaded 4769 entries from dependency cache.
-NOTE: Resolving any missing task queue dependencies
-
-Build Configuration:
-BB_VERSION           = "2.8.1"
-BUILD_SYS            = "x86_64-linux"
-NATIVELSBSTRING      = "universal"
-TARGET_SYS           = "aarch64-poky-linux"
-MACHINE              = "raspberrypi5"
-DISTRO               = "poky"
-DISTRO_VERSION       = "5.0.22"
-TUNE_FEATURES        = "aarch64 crypto cortexa76"
-TARGET_FPU           = ""
-meta                 
-meta-poky            
-meta-yocto-bsp       = "scarthgap:682da15addebe9292c26e9d0f3877fd2712fa7b5"
-meta-raspberrypi     = "scarthgap:6c594d124ffb271742df6d846f7cea64962f1b45"
-meta-oe              
-meta-python          
-meta-networking      
-meta-multimedia      = "scarthgap:4cfdccb464215941c86909ed2539908d6e264adb"
-meta-platform        
-meta-bootloader      
-meta-dataloader      
-meta-application     = "raspberrypi5:3e7b64309a88acaa4ec8d4a791aa67bbf6facf1a"
-
-Sstate summary: Wanted 9 Local 0 Mirrors 0 Missed 9 Current 272 (0% match, 96% complete)##############################           | ETA:  0:00:00
-Initialising tasks: 100% |#######################################################################################################| Time: 0:00:00
-NOTE: Executing Tasks
-NOTE: Tasks Summary: Attempted 855 tasks of which 838 didn't need to be rerun and all succeeded.
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=1
-kernel.apparmor_restrict_unprivileged_userns = 1
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns
-1
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ 
+source poky/oe-init-build-env build-rpi5
+bitbake-layers show-recipes rpi5-platform-image
+bitbake -e rpi5-platform-image | grep '^IMAGE_INSTALL='
+bitbake rpi5-platform-image
 
 --------------------------------------------------------------------------------------
 
