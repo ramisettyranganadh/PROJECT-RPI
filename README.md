@@ -258,62 +258,159 @@ bitbake-layers show-layers
 bitbake -p
 bitbake -e core-image-base | grep -E '^(MACHINE|DISTRO|INIT_MANAGER|IMAGE_ROOTFS_SIZE)='
 
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ source poky/oe-init-build-env build-rpi5
-This is the default build configuration for the Poky reference distribution.
+cd ~/Ranganadh/Yocto/PROJECT-RPI
+mkdir -p meta-platform/recipes-platform/system-manager/files
+meta-platform/
+└── recipes-platform/
+    └── system-manager/
+        ├── system-manager_1.0.bb
+        └── files/
+            ├── system-manager.cpp
+            └── system-manager.service
+nano meta-platform/recipes-platform/system-manager/files/system-manager.cpp
+#include <iostream>
+#include <csignal>
+#include <atomic>
+#include <chrono>
+#include <thread>
 
-### Shell environment set up for builds. ###
+enum class SystemMode
+{
+    INIT,
+    APPLICATION,
+    DATALOAD,
+    FAIL
+};
 
-You can now run 'bitbake <target>'
+static volatile std::sig_atomic_t running = 1;
 
-Common targets are:
-    core-image-minimal
-    core-image-full-cmdline
-    core-image-sato
-    core-image-weston
-    meta-toolchain
-    meta-ide-support
+void signalHandler(int)
+{
+    running = 0;
+}
 
-You can also run generated qemu images with a command like 'runqemu qemux86-64'.
+const char* modeToString(SystemMode mode)
+{
+    switch (mode)
+    {
+        case SystemMode::INIT:
+            return "INIT";
 
-Other commonly useful commands are:
- - 'devtool' and 'recipetool' handle common recipe tasks
- - 'bitbake-layers' handles common layer tasks
- - 'oe-pkgdata-util' handles common target package tasks
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake-layers add-layer ../meta-platform
-NOTE: Starting bitbake server...
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake-layers add-layer ../meta-bootloader
-NOTE: Starting bitbake server...
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake-layers add-layer ../meta-dataloader
-NOTE: Starting bitbake server...
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake-layers add-layer ../meta-application
-NOTE: Starting bitbake server...
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake-layers show-layers
-NOTE: Starting bitbake server...
-layer                 path                                                                    priority
-========================================================================================================
-core                  /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/poky/meta                   5
-yocto                 /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/poky/meta-poky              5
-yoctobsp              /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/poky/meta-yocto-bsp         5
-raspberrypi           /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/meta-raspberrypi            9
-openembedded-layer    /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/meta-openembedded/meta-oe   5
-meta-python           /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/meta-openembedded/meta-python  5
-networking-layer      /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/meta-openembedded/meta-networking  5
-multimedia-layer      /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/meta-openembedded/meta-multimedia  5
-meta-platform         /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/meta-platform               6
-meta-bootloader       /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/meta-bootloader             6
-meta-dataloader       /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/meta-dataloader             6
-meta-application      /home/ranganadh/Ranganadh/Yocto/PROJECT-RPI/meta-application            6
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake -p
-Loading cache: 100% |                                                                                                           | ETA:  --:--:--
-Loaded 0 entries from dependency cache.
-Parsing recipes: 100% |##########################################################################################################| Time: 0:00:17
-Parsing of 2850 .bb files complete (0 cached, 2850 parsed). 4768 targets, 154 skipped, 0 masked, 0 errors.
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ bitbake -e core-image-base | grep -E '^(MACHINE|DISTRO|INIT_MANAGER|IMAGE_ROOTFS_SIZE)='
-DISTRO="poky"
-IMAGE_ROOTFS_SIZE="8388608"
-INIT_MANAGER="systemd"
-MACHINE="raspberrypi5"
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5$ 
+        case SystemMode::APPLICATION:
+            return "APPLICATION";
+
+        case SystemMode::DATALOAD:
+            return "DATALOAD";
+
+        case SystemMode::FAIL:
+            return "FAIL";
+    }
+
+    return "UNKNOWN";
+}
+
+bool performInitialization()
+{
+    std::cout << "[SYSTEM] Initializing platform..."
+              << std::endl;
+
+    // Initial placeholder check.
+    // Hardware diagnostics will be added later.
+    return true;
+}
+
+int main()
+{
+    std::signal(SIGTERM, signalHandler);
+    std::signal(SIGINT, signalHandler);
+
+    SystemMode currentMode = SystemMode::INIT;
+
+    std::cout << "[SYSTEM] System Manager started"
+              << std::endl;
+
+    std::cout << "[SYSTEM] Mode: "
+              << modeToString(currentMode)
+              << std::endl;
+
+    if (performInitialization())
+    {
+        currentMode = SystemMode::APPLICATION;
+    }
+    else
+    {
+        currentMode = SystemMode::FAIL;
+    }
+
+    std::cout << "[SYSTEM] Mode: "
+              << modeToString(currentMode)
+              << std::endl;
+
+    while (running)
+    {
+        std::this_thread::sleep_for(
+            std::chrono::seconds(1)
+        );
+    }
+
+    std::cout << "[SYSTEM] System Manager stopped"
+              << std::endl;
+
+    return 0;
+}
+
+nano meta-platform/recipes-platform/system-manager/files/system-manager.service
+[Unit]
+Description=Raspberry Pi 5 Platform System Manager
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/system-manager
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
+
+nano meta-platform/recipes-platform/system-manager/system-manager_1.0.bb
+SUMMARY = "Raspberry Pi 5 Platform System Manager"
+DESCRIPTION = "Platform initialization and operating mode management"
+LICENSE = "CLOSED"
+
+SRC_URI = " \
+    file://system-manager.cpp \
+    file://system-manager.service \
+"
+
+S = "${WORKDIR}"
+
+inherit systemd
+
+SYSTEMD_SERVICE:${PN} = "system-manager.service"
+SYSTEMD_AUTO_ENABLE = "enable"
+
+do_compile() {
+    ${CXX} ${CXXFLAGS} ${LDFLAGS} \
+        ${S}/system-manager.cpp \
+        -o system-manager
+}
+
+do_install() {
+    install -d ${D}${bindir}
+    install -m 0755 system-manager ${D}${bindir}/system-manager
+
+    install -d ${D}${systemd_system_unitdir}
+    install -m 0644 ${S}/system-manager.service \
+        ${D}${systemd_system_unitdir}/system-manager.service
+}
+
+FILES:${PN} += "${systemd_system_unitdir}/system-manager.service"
+
+cd ~/Ranganadh/Yocto/PROJECT-RPI
+source poky/oe-init-build-env build-rpi5
+bitbake-layers show-recipes system-manager
+bitbake system-manager
 
 --------------------------------------------------------------------------------------
 
