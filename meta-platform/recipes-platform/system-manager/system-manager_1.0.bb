@@ -4,6 +4,8 @@ LICENSE = "CLOSED"
 
 SRC_URI = " \
     file://system-manager.cpp \
+    file://post_manager.cpp \
+    file://post_manager.h \
     file://system-manager.service \
 "
 
@@ -15,8 +17,10 @@ SYSTEMD_SERVICE:${PN} = "system-manager.service"
 SYSTEMD_AUTO_ENABLE = "enable"
 
 do_compile() {
-    ${CXX} ${CXXFLAGS} ${LDFLAGS} \
+    ${CXX} ${CXXFLAGS} \
         ${S}/system-manager.cpp \
+        ${S}/post_manager.cpp \
+        ${LDFLAGS} \
         -o system-manager
 }
 
