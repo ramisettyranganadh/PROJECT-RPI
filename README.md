@@ -228,6 +228,26 @@ bunzip2 -kc core-image-base-raspberrypi5.rootfs.wic.bz2 \
 fdisk -l core-image-base-rpi5-inspect.wic
 rm core-image-base-rpi5-inspect.wic
 
+STEP 10: Platform Software Development
+cd ~/Ranganadh/Yocto/PROJECT-RPI
+ls -ld meta-platform meta-bootloader meta-dataloader meta-application
+SHELL>
+for layer in meta-platform meta-bootloader meta-dataloader meta-application
+do
+    echo "========== $layer =========="
+    find "$layer" -maxdepth 3 -type f | sort
+done
+for layer in meta-platform meta-bootloader meta-dataloader meta-application
+do
+    echo "========== $layer =========="
+
+    if [ -f "$layer/conf/layer.conf" ]; then
+        cat "$layer/conf/layer.conf"
+    else
+        echo "Layer configuration not created"
+    fi
+done
+
 --------------------------------------------------------------------------------------
 
 https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html
