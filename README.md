@@ -302,6 +302,7 @@ bitbake rpi5-platform-image
 sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=1
 cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns
 
+cd ~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5
 ls -lh rpi5-platform-image-raspberrypi5.rootfs.wic.bz2
 ls -lh rpi5-platform-image-raspberrypi5.rootfs.wic.bmap
 grep '^system-manager ' rpi5-platform-image-raspberrypi5.rootfs.manifest
