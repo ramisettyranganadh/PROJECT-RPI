@@ -8,6 +8,8 @@ SRC_URI = " \
     file://post_manager.h \
     file://health_monitor.cpp \
     file://health_monitor.h \
+    file://communication_manager.cpp \
+    file://communication_manager.h \
     file://system-manager.service \
 "
 
@@ -23,6 +25,7 @@ do_compile() {
         ${S}/system-manager.cpp \
         ${S}/post_manager.cpp \
         ${S}/health_monitor.cpp \
+        ${S}/communication_manager.cpp \
         ${LDFLAGS} \
         -o system-manager
 }
