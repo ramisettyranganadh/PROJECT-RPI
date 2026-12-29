@@ -1,0 +1,32 @@
+SUMMARY = "Raspberry Pi 5 Platform System Manager"
+DESCRIPTION = "Platform initialization and operating mode management"
+LICENSE = "CLOSED"
+
+SRC_URI = " \
+    file://system-manager.cpp \
+    file://system-manager.service \
+"
+
+S = "${WORKDIR}"
+
+inherit systemd
+
+SYSTEMD_SERVICE:${PN} = "system-manager.service"
+SYSTEMD_AUTO_ENABLE = "enable"
+
+do_compile() {
+    ${CXX} ${CXXFLAGS} ${LDFLAGS} \
+        ${S}/system-manager.cpp \
+        -o system-manager
+}
+
+do_install() {
+    install -d ${D}${bindir}
+    install -m 0755 system-manager ${D}${bindir}/system-manager
+
+    install -d ${D}${systemd_system_unitdir}
+    install -m 0644 ${S}/system-manager.service \
+        ${D}${systemd_system_unitdir}/system-manager.service
+}
+
+FILES:${PN} += "${systemd_system_unitdir}/system-manager.service"
