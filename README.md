@@ -306,18 +306,13 @@ cd ~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5
 ls -lh rpi5-platform-image-raspberrypi5.rootfs.wic.bz2
 ls -lh rpi5-platform-image-raspberrypi5.rootfs.wic.bmap
 grep '^system-manager ' rpi5-platform-image-raspberrypi5.rootfs.manifest
-bzip2 -tv rpi5-platform-image-raspberrypi5.rootfs.wic.bz2
+bzip2 -tv rpi5-platform-image-raspberrypi5.rootfs.wic.bz2 
 
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ cd ~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ ls -lh rpi5-platform-image-raspberrypi5.rootfs.wic.bz2
-lrwxrwxrwx 2 ranganadh ranganadh 62 Dec 29 10:48 rpi5-platform-image-raspberrypi5.rootfs.wic.bz2 -> rpi5-platform-image-raspberrypi5.rootfs-20261229051750.wic.bz2
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ ls -lh rpi5-platform-image-raspberrypi5.rootfs.wic.bmap
-lrwxrwxrwx 2 ranganadh ranganadh 63 Dec 29 10:48 rpi5-platform-image-raspberrypi5.rootfs.wic.bmap -> rpi5-platform-image-raspberrypi5.rootfs-20261229051750.wic.bmap
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ grep '^system-manager ' rpi5-platform-image-raspberrypi5.rootfs.manifest
-system-manager cortexa76 1.0
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ bzip2 -tv rpi5-platform-image-raspberrypi5.rootfs.wic.bz2
-  rpi5-platform-image-raspberrypi5.rootfs.wic.bz2: ok
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI/build-rpi5/tmp/deploy/images/raspberrypi5$ 
+sudo bmaptool copy \
+    --bmap rpi5-platform-image-raspberrypi5.rootfs.wic.bmap \
+    rpi5-platform-image-raspberrypi5.rootfs.wic.bz2 \
+    /dev/sda
+
 
 --------------------------------------------------------------------------------------
 
