@@ -317,6 +317,20 @@ systemctl status system-manager --no-pager
 systemctl is-enabled system-manager
 journalctl -u system-manager -b --no-pager 
 
+cd ~/Ranganadh/Yocto/PROJECT-RPI
+touch meta-platform/recipes-platform/system-manager/files/post_manager.h
+touch meta-platform/recipes-platform/system-manager/files/post_manager.cpp
+meta-platform/
+└── recipes-platform/
+    └── system-manager/
+        ├── system-manager_1.0.bb
+        └── files/
+            ├── system-manager.cpp
+            ├── post_manager.h
+            ├── post_manager.cpp
+            └── system-manager.service
+ls -l meta-platform/recipes-platform/system-manager/files/
+
 --------------------------------------------------------------------------------------
 
 https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html
