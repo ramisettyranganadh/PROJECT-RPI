@@ -4,6 +4,7 @@
 #include <chrono>
 #include <thread>
 #include "post_manager.h"
+#include "health_monitor.h"
 
 enum class SystemMode
 {
@@ -76,14 +77,24 @@ int main()
     std::cout << "[SYSTEM] Mode: "
               << modeToString(currentMode)
               << std::endl;
-
+    
+    HealthMonitor healthMonitor;
+    
     while (running)
     {
-        std::this_thread::sleep_for(
-            std::chrono::seconds(1)
-        );
+        if (currentMode == SystemMode::APPLICATION)
+        {
+            healthMonitor.checkSystemHealth();
+        }
+    
+        for (int i = 0; i < 5 && running; ++i)
+        {
+            std::this_thread::sleep_for(
+                std::chrono::seconds(1)
+            );
+        }
     }
-
+    
     std::cout << "[SYSTEM] System Manager stopped"
               << std::endl;
 
