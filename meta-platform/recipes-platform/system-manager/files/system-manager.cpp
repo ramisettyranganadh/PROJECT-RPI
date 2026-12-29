@@ -5,6 +5,7 @@
 #include <thread>
 #include "post_manager.h"
 #include "health_monitor.h"
+#include "communication_manager.h"
 
 enum class SystemMode
 {
@@ -73,7 +74,14 @@ int main()
     {
         currentMode = SystemMode::FAIL;
     }
-
+    
+    CommunicationManager communicationManager("eth0");
+    
+    if (currentMode == SystemMode::APPLICATION)
+    {
+        communicationManager.initialize();
+    }
+    
     std::cout << "[SYSTEM] Mode: "
               << modeToString(currentMode)
               << std::endl;
@@ -85,8 +93,10 @@ int main()
         if (currentMode == SystemMode::APPLICATION)
         {
             healthMonitor.checkSystemHealth();
+            
+            communicationManager.checkCommunicationStatus();
         }
-    
+        
         for (int i = 0; i < 5 && running; ++i)
         {
             std::this_thread::sleep_for(
