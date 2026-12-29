@@ -312,7 +312,10 @@ sudo bmaptool copy \
     --bmap rpi5-platform-image-raspberrypi5.rootfs.wic.bmap \
     rpi5-platform-image-raspberrypi5.rootfs.wic.bz2 \
     /dev/sda
-
+ls -l /usr/bin/system-manager
+systemctl status system-manager --no-pager
+systemctl is-enabled system-manager
+journalctl -u system-manager -b --no-pager 
 
 --------------------------------------------------------------------------------------
 
