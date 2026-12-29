@@ -287,22 +287,12 @@ cat /proc/self/uid_map
 echo "========== APPARMOR LOGS =========="
 sudo journalctl -k --since "15 minutes ago" --no-pager | grep -Ei 'apparmor|userns|DENIED'
 
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ cat /proc/sys/kernel/unprivileged_userns_clone
-1
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns
-1
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ sudo journalctl -k --since "15 minutes ago" --no-pager | grep -Ei 'apparmor|userns|DENIED'
-[sudo] password for ranganadh: 
-Dec 29 10:26:18 LEGION kernel: audit: type=1400 audit(1798520178.045:186): apparmor="AUDIT" operation="userns_create" class="namespace" info="Userns create - transitioning profile" profile="unconfined" pid=6452 comm="system-manager:" requested="userns_create" target="unprivileged_userns"
-Dec 29 10:26:18 LEGION kernel: audit: type=1400 audit(1798520178.046:187): apparmor="DENIED" operation="capable" class="cap" profile="unprivileged_userns" pid=6452 comm="system-manager:" capability=21  capname="sys_admin"
-Dec 29 10:26:18 LEGION kernel: audit: type=1400 audit(1798520178.046:188): apparmor="AUDIT" operation="userns_create" class="namespace" info="Userns create - transitioning profile" profile="unconfined" pid=6453 comm="system-manager:" requested="userns_create" target="unprivileged_userns"
-Dec 29 10:26:18 LEGION kernel: audit: type=1400 audit(1798520178.046:189): apparmor="DENIED" operation="capable" class="cap" profile="unprivileged_userns" pid=6453 comm="system-manager:" capability=21  capname="sys_admin"
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ systemd-detect-virt
-none
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ cat /proc/self/uid_map
-         0          0 4294967295
-ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ 
-
+sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns
+source poky/oe-init-build-env build-rpi5
+bitbake system-manager
+sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=1
+cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns
 
 --------------------------------------------------------------------------------------
 
