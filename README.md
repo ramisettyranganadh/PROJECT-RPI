@@ -331,6 +331,41 @@ meta-platform/
             └── system-manager.service
 ls -l meta-platform/recipes-platform/system-manager/files/
 
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ touch meta-platform/recipes-platform/system-manager/files/post_manager.h
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ touch meta-platform/recipes-platform/system-manager/files/post_manager.cpp
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ tree meta-platform/
+meta-platform/
+├── conf
+│   └── layer.conf
+├── COPYING.MIT
+├── README
+├── recipes-core
+│   └── images
+│       ├── files
+│       │   └── wpa_supplicant.conf
+│       ├── raspberrypi3-wifi-image.bb
+│       └── rpi5-platform-image.bb
+├── recipes-example
+│   └── example
+│       └── example_0.1.bb
+└── recipes-platform
+    └── system-manager
+        ├── files
+        │   ├── post_manager.cpp
+        │   ├── post_manager.h
+        │   ├── system-manager.cpp
+        │   └── system-manager.service
+        └── system-manager_1.0.bb
+
+10 directories, 12 files
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ ls -l meta-platform/recipes-platform/system-manager/files/
+total 8
+-rw-rw-r-- 1 ranganadh ranganadh    0 Dec 29 11:32 post_manager.cpp
+-rw-rw-r-- 1 ranganadh ranganadh    0 Dec 29 11:32 post_manager.h
+-rw-rw-r-- 1 ranganadh ranganadh 1643 Dec 29 10:24 system-manager.cpp
+-rw-rw-r-- 1 ranganadh ranganadh  209 Dec 29 10:24 system-manager.service
+ranganadh@LEGION:~/Ranganadh/Yocto/PROJECT-RPI$ 
+
 --------------------------------------------------------------------------------------
 
 https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html
