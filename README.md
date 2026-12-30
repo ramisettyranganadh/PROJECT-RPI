@@ -353,7 +353,8 @@ cd ~/Ranganadh/Yocto/PROJECT-RPI
 touch meta-platform/recipes-platform/system-manager/files/uart_driver.h
 touch meta-platform/recipes-platform/system-manager/files/uart_driver.cpp
 
-WORKING BUILD
+Connect GPIO14 (physical pin 8, TX) to GPIO15 (physical pin 10, RX).
+
 --------------------------------------------------------------------------------------
 
 https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html
