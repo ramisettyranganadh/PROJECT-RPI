@@ -7,19 +7,18 @@ class CommunicationManager
 {
 public:
     explicit CommunicationManager(
-        const std::string& ethernetInterface = "eth0"
-    );
+        const std::string& interfaceName = "eth0");
 
     bool initialize();
 
-    void checkCommunicationStatus();
+    bool isEthernetConnected() const;
+
+    std::string getIPAddress() const;
+
+    void monitor() const;
 
 private:
-    std::string ethernetInterface_;
-
-    bool ethernetExists() const;
-    bool ethernetConnected() const;
-    std::string getIPv4Address() const;
+    std::string interfaceName_;
 };
 
 #endif
