@@ -342,40 +342,11 @@ meta-platform/
         ├── ethernet-config_1.0.bb
         └── files/
             └── 20-eth0.network
-cat > meta-platform/recipes-connectivity/ethernet-config/files/20-eth0.network <<'EOF'
-[Match]
-Name=eth0
-
-[Network]
-Address=192.168.50.2/24
-LinkLocalAddressing=ipv6
-EOF
-
-cat > meta-platform/recipes-connectivity/ethernet-config/ethernet-config_1.0.bb <<'EOF'
-SUMMARY = "Static Ethernet configuration for Raspberry Pi 5"
-DESCRIPTION = "Installs systemd-networkd configuration for eth0"
-LICENSE = "CLOSED"
-
-SRC_URI = "file://20-eth0.network"
-
-S = "${WORKDIR}"
-
-inherit allarch
-
-do_install() {
-    install -d ${D}${sysconfdir}/systemd/network
-
-    install -m 0644 ${WORKDIR}/20-eth0.network \
-        ${D}${sysconfdir}/systemd/network/20-eth0.network
-}
-
-FILES:${PN} = "${sysconfdir}/systemd/network/20-eth0.network"
-
-RDEPENDS:${PN} = "systemd-networkd"
-EOF
 
 vi conf/local.conf
 IMAGE_INSTALL:append = " ethernet-config"
+
+bitbake ethernet-config
 
 --------------------------------------------------------------------------------------
 
