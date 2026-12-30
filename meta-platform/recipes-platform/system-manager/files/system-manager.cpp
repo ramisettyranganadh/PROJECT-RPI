@@ -1,8 +1,8 @@
 #include <iostream>
 #include <csignal>
-#include <atomic>
 #include <chrono>
 #include <thread>
+
 #include "post_manager.h"
 #include "health_monitor.h"
 #include "communication_manager.h"
@@ -42,17 +42,26 @@ const char* modeToString(SystemMode mode)
     return "UNKNOWN";
 }
 
-bool performInitialization()
+bool performInitialization(CommunicationManager& communicationManager)
 {
     std::cout << "[SYSTEM] Initializing platform..."
               << std::endl;
 
     PostManager postManager;
-    CommunicationManager communicationManager;
 
-    communicationManager.initialize();
+    // Initialize Communication Manager once.
+    if (!communicationManager.initialize())
+    {
+        std::cout << "[COMM] Initialization failed"
+                  << std::endl;
+
+        return false;
+    }
+
+    // Report initial Ethernet status.
     communicationManager.monitor();
-    
+
+    // Execute existing POST checks.
     return postManager.runAllTests();
 }
 
@@ -63,6 +72,9 @@ int main()
 
     SystemMode currentMode = SystemMode::INIT;
 
+    // Create Communication Manager in main scope.
+    CommunicationManager communicationManager;
+
     std::cout << "[SYSTEM] System Manager started"
               << std::endl;
 
@@ -70,7 +82,7 @@ int main()
               << modeToString(currentMode)
               << std::endl;
 
-    if (performInitialization())
+    if (performInitialization(communicationManager))
     {
         currentMode = SystemMode::APPLICATION;
     }
@@ -79,28 +91,24 @@ int main()
         currentMode = SystemMode::FAIL;
     }
 
-    communicationManager.monitor();
-    
-    if (currentMode == SystemMode::APPLICATION)
-    {
-        communicationManager.initialize();
-    }
-    
     std::cout << "[SYSTEM] Mode: "
               << modeToString(currentMode)
               << std::endl;
-    
+
     HealthMonitor healthMonitor;
-    
+
     while (running)
     {
         if (currentMode == SystemMode::APPLICATION)
         {
+            // Existing system health monitoring.
             healthMonitor.checkSystemHealth();
-            
-            communicationManager.checkCommunicationStatus();
+
+            // Ethernet monitoring.
+            communicationManager.monitor();
         }
-        
+
+        // Five-second monitoring interval.
         for (int i = 0; i < 5 && running; ++i)
         {
             std::this_thread::sleep_for(
@@ -108,7 +116,7 @@ int main()
             );
         }
     }
-    
+
     std::cout << "[SYSTEM] System Manager stopped"
               << std::endl;
 
