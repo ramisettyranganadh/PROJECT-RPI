@@ -350,8 +350,9 @@ bitbake ethernet-config
 
 cd ~/Ranganadh/Yocto/PROJECT-RPI
 
-touch meta-platform/recipes-platform/system-manager/files/uart_driver.h
-touch meta-platform/recipes-platform/system-manager/files/uart_driver.cpp
+vi meta-platform/recipes-platform/system-manager/files/uart_driver.h
+vi meta-platform/recipes-platform/system-manager/files/uart_driver.cpp
+vi meta-platform/recipes-platform/system-manager/files/uart_loopback_test.cpp
 
 Connect GPIO14 (physical pin 8, TX) to GPIO15 (physical pin 10, RX).
 
