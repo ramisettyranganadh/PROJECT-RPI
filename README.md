@@ -348,6 +348,7 @@ IMAGE_INSTALL:append = " ethernet-config"
 
 bitbake ethernet-config
 
+WORKING BUILD
 --------------------------------------------------------------------------------------
 
 https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html
