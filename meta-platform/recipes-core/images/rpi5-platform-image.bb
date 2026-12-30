@@ -6,3 +6,4 @@ LICENSE = "MIT"
 require recipes-core/images/core-image-base.bb
 
 IMAGE_INSTALL:append = " system-manager"
+IMAGE_INSTALL:append = " system-manager ethernet-config uart-loopback-test"
