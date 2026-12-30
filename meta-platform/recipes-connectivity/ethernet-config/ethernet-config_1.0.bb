@@ -16,5 +16,3 @@ do_install() {
 }
 
 FILES:${PN} = "${sysconfdir}/systemd/network/20-eth0.network"
-
-RDEPENDS:${PN} = "systemd-networkd"
