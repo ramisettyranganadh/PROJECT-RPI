@@ -348,6 +348,11 @@ IMAGE_INSTALL:append = " ethernet-config"
 
 bitbake ethernet-config
 
+cd ~/Ranganadh/Yocto/PROJECT-RPI
+
+touch meta-platform/recipes-platform/system-manager/files/uart_driver.h
+touch meta-platform/recipes-platform/system-manager/files/uart_driver.cpp
+
 WORKING BUILD
 --------------------------------------------------------------------------------------
 
