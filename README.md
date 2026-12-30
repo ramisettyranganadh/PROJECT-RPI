@@ -357,37 +357,15 @@ Connect GPIO14 (physical pin 8, TX) to GPIO15 (physical pin 10, RX).
 vi meta-platform/recipes-platform/system-manager/files/uart_loopback_test.cpp
 mkdir -p meta-platform/recipes-platform/uart-loopback-test
 vi meta-platform/recipes-platform/uart-loopback-test/uart-loopback-test_1.0.bb
-SUMMARY = "Raspberry Pi 5 UART Loopback Test"
-LICENSE = "CLOSED"
-
-SRC_URI = " \
-    file://uart_loopback_test.cpp \
-    file://uart_driver.cpp \
-    file://uart_driver.h \
-"
-
-S = "${WORKDIR}"
-
-do_compile() {
-    ${CXX} ${CXXFLAGS} \
-        ${S}/uart_loopback_test.cpp \
-        ${S}/uart_driver.cpp \
-        ${LDFLAGS} \
-        -o uart-loopback-test
-}
-
-do_install() {
-    install -d ${D}${bindir}
-    install -m 0755 uart-loopback-test \
-        ${D}${bindir}/uart-loopback-test
-}
 
 bitbake uart-loopback-test
 vi meta-platform/recipes-core/images/rpi5-platform-image.bb
 IMAGE_INSTALL:append = " system-manager ethernet-config uart-loopback-test"
 bitbake rpi5-platform-image
 
+run on raspberry pi:
 uart-loopback-test
+
 --------------------------------------------------------------------------------------
 
 https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html
