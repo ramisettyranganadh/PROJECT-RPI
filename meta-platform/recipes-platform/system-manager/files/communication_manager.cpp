@@ -2,38 +2,33 @@
 
 #include <iostream>
 #include <fstream>
-#include <string>
 #include <ifaddrs.h>
 #include <arpa/inet.h>
-#include <netinet/in.h>
-#include <sys/stat.h>
+#include <net/if.h>
+#include <sys/socket.h>
 
 CommunicationManager::CommunicationManager(
-    const std::string& ethernetInterface)
-    : ethernetInterface_(ethernetInterface)
+    const std::string& interfaceName)
+    : interfaceName_(interfaceName)
 {
 }
 
-bool CommunicationManager::ethernetExists() const
+bool CommunicationManager::initialize()
 {
-    struct stat info {};
+    std::cout << "[COMM] Communication Manager initialized"
+              << std::endl;
 
-    std::string path =
-        "/sys/class/net/" + ethernetInterface_;
-
-    return stat(path.c_str(), &info) == 0;
+    return true;
 }
 
-bool CommunicationManager::ethernetConnected() const
+bool CommunicationManager::isEthernetConnected() const
 {
-    std::string path =
-        "/sys/class/net/" + ethernetInterface_ + "/carrier";
-
-    std::ifstream file(path);
+    std::ifstream carrierFile(
+        "/sys/class/net/" + interfaceName_ + "/carrier");
 
     int carrier = 0;
 
-    if (!(file >> carrier))
+    if (!(carrierFile >> carrier))
     {
         return false;
     }
@@ -41,99 +36,59 @@ bool CommunicationManager::ethernetConnected() const
     return carrier == 1;
 }
 
-std::string CommunicationManager::getIPv4Address() const
+std::string CommunicationManager::getIPAddress() const
 {
     struct ifaddrs* interfaces = nullptr;
 
     if (getifaddrs(&interfaces) != 0)
     {
-        return "UNAVAILABLE";
+        return "N/A";
     }
 
-    std::string address = "NOT_ASSIGNED";
+    std::string ipAddress = "N/A";
 
-    for (struct ifaddrs* entry = interfaces;
-         entry != nullptr;
-         entry = entry->ifa_next)
+    for (struct ifaddrs* iface = interfaces;
+         iface != nullptr;
+         iface = iface->ifa_next)
     {
-        if (entry->ifa_addr == nullptr)
+        if (iface->ifa_addr == nullptr)
             continue;
 
-        if (entry->ifa_addr->sa_family != AF_INET)
-            continue;
-
-        if (ethernetInterface_ != entry->ifa_name)
-            continue;
-
-        char buffer[INET_ADDRSTRLEN] = {};
-
-        auto* ipv4 =
-            reinterpret_cast<struct sockaddr_in*>(
-                entry->ifa_addr
-            );
-
-        if (inet_ntop(
-                AF_INET,
-                &ipv4->sin_addr,
-                buffer,
-                sizeof(buffer)))
+        if (interfaceName_ == iface->ifa_name &&
+            iface->ifa_addr->sa_family == AF_INET)
         {
-            address = buffer;
-        }
+            char address[INET_ADDRSTRLEN];
 
-        break;
+            auto* ipv4 =
+                reinterpret_cast<struct sockaddr_in*>(
+                    iface->ifa_addr);
+
+            if (inet_ntop(AF_INET,
+                          &ipv4->sin_addr,
+                          address,
+                          sizeof(address)) != nullptr)
+            {
+                ipAddress = address;
+            }
+
+            break;
+        }
     }
 
     freeifaddrs(interfaces);
 
-    return address;
+    return ipAddress;
 }
 
-bool CommunicationManager::initialize()
+void CommunicationManager::monitor() const
 {
-    std::cout
-        << "[COMM] Initializing Communication Manager"
-        << std::endl;
+    bool connected = isEthernetConnected();
 
-    if (!ethernetExists())
-    {
-        std::cout
-            << "[COMM] Ethernet interface "
-            << ethernetInterface_
-            << " not found"
-            << std::endl;
+    std::cout << "[COMM] Ethernet Link: "
+              << (connected ? "UP" : "DOWN")
+              << std::endl;
 
-        return false;
-    }
-
-    std::cout
-        << "[COMM] Ethernet interface detected: "
-        << ethernetInterface_
-        << std::endl;
-
-    return true;
-}
-
-void CommunicationManager::checkCommunicationStatus()
-{
-    if (!ethernetExists())
-    {
-        std::cout
-            << "[COMM] Ethernet: INTERFACE_NOT_FOUND"
-            << std::endl;
-
-        return;
-    }
-
-    bool connected = ethernetConnected();
-
-    std::cout
-        << "[COMM] Ethernet Link: "
-        << (connected ? "UP" : "DOWN")
-        << std::endl;
-
-    std::cout
-        << "[COMM] IPv4 Address: "
-        << getIPv4Address()
-        << std::endl;
+    std::cout << "[COMM] IPv4 Address: "
+              << getIPAddress()
+              << std::endl;
 }
