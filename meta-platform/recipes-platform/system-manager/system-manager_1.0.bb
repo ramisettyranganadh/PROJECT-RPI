@@ -11,6 +11,8 @@ SRC_URI = " \
     file://communication_manager.cpp \
     file://communication_manager.h \
     file://system-manager.service \
+    file://uart_driver.cpp \
+    file://uart_driver.h \
 "
 
 S = "${WORKDIR}"
@@ -26,6 +28,7 @@ do_compile() {
         ${S}/post_manager.cpp \
         ${S}/health_monitor.cpp \
         ${S}/communication_manager.cpp \
+        ${S}/uart_driver.cpp \
         ${LDFLAGS} \
         -o system-manager
 }
