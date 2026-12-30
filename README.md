@@ -358,6 +358,10 @@ vi meta-platform/recipes-platform/system-manager/files/uart_loopback_test.cpp
 mkdir -p meta-platform/recipes-platform/uart-loopback-test
 vi meta-platform/recipes-platform/uart-loopback-test/uart-loopback-test_1.0.bb
 
+vi conf/local.conf
+# Enable Raspberry Pi UART
+ENABLE_UART = "1"
+
 bitbake uart-loopback-test
 vi meta-platform/recipes-core/images/rpi5-platform-image.bb
 IMAGE_INSTALL:append = " system-manager ethernet-config uart-loopback-test"
