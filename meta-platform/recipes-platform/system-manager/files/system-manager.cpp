@@ -48,7 +48,11 @@ bool performInitialization()
               << std::endl;
 
     PostManager postManager;
+    CommunicationManager communicationManager;
 
+    communicationManager.initialize();
+    communicationManager.monitor();
+    
     return postManager.runAllTests();
 }
 
@@ -74,8 +78,8 @@ int main()
     {
         currentMode = SystemMode::FAIL;
     }
-    
-    CommunicationManager communicationManager("eth0");
+
+    communicationManager.monitor();
     
     if (currentMode == SystemMode::APPLICATION)
     {
