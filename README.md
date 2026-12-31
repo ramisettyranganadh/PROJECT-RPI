@@ -378,6 +378,7 @@ ls -l /dev/ttyACM0
 groups
 sudo usermod -aG dialout ranganadh
 newgrp dialout
+python3 uart_pc_test.py /dev/ttyACM0
 
 --------------------------------------------------------------------------------------
 
