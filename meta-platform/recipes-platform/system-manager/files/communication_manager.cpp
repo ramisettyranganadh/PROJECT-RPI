@@ -184,6 +184,8 @@ void CommunicationManager::processUART()
         std::cout << "[COMM] Payload Length: "
                   << frame.payload.size()
                   << std::endl;
+
+	handleUARTFrame(frame);
     }
 }
 
@@ -228,6 +230,96 @@ void CommunicationManager::uartReceiveLoop()
         std::this_thread::sleep_for(
             std::chrono::milliseconds(10)
         );
+    }
+}
+
+void CommunicationManager::handleUARTFrame(const UARTFrame& frame)
+{
+    UARTFrame response {};
+
+    switch (static_cast<UARTCommand>(frame.command))
+    {
+        case UARTCommand::PING:
+        {
+            std::cout << "[COMM] PING received" << std::endl;
+
+            response.command =
+                static_cast<uint8_t>(UARTCommand::ACK);
+
+            response.payload = {
+                static_cast<uint8_t>(UARTCommand::PING)
+            };
+
+            break;
+        }
+
+        case UARTCommand::GET_STATUS:
+        {
+            std::cout << "[COMM] GET_STATUS received" << std::endl;
+
+            response.command =
+                static_cast<uint8_t>(UARTCommand::ACK);
+
+            // Temporary status: APPLICATION mode.
+            response.payload = {
+                static_cast<uint8_t>(UARTCommand::GET_STATUS),
+                0x01
+            };
+
+            break;
+        }
+
+        case UARTCommand::GET_VERSION:
+        {
+            std::cout << "[COMM] GET_VERSION received" << std::endl;
+
+            response.command =
+                static_cast<uint8_t>(UARTCommand::ACK);
+
+            response.payload = {
+                static_cast<uint8_t>(UARTCommand::GET_VERSION),
+                0x01,
+                0x00
+            };
+
+            break;
+        }
+
+        default:
+        {
+            std::cout << "[COMM] Unsupported command: 0x"
+                      << std::hex
+                      << static_cast<int>(frame.command)
+                      << std::dec
+                      << std::endl;
+
+            response.command =
+                static_cast<uint8_t>(UARTCommand::NACK);
+
+            response.payload = {frame.command};
+
+            break;
+        }
+    }
+
+    auto encoded = UARTProtocol::encode(response);
+
+    if (encoded.empty())
+    {
+        std::cerr << "[COMM] Response encoding failed"
+                  << std::endl;
+        return;
+    }
+
+    ssize_t sent = uart_.transmit(
+        encoded.data(),
+        encoded.size()
+    );
+
+    if (sent != static_cast<ssize_t>(encoded.size()))
+    {
+        std::cerr << "[COMM] UART response transmission failed"
+                  << std::endl;
     }
 }
 

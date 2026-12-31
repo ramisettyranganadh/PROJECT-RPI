@@ -47,6 +47,8 @@ private:
     UARTFrameParser uartParser_;
 
     void uartReceiveLoop();
+
+    void handleUARTFrame(const UARTFrame& frame);
 };
 
 #endif
