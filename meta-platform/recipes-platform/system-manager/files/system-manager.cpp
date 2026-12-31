@@ -118,6 +118,9 @@ int main()
 
             // Ethernet monitoring.
             communicationManager.monitor();
+
+	    // Process UART messages.
+	    communicationManager.processUART();
         }
 
         // Five-second monitoring interval.

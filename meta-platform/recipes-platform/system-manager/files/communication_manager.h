@@ -3,6 +3,7 @@
 
 #include <string>
 #include "uart_driver.h"
+#include "uart_frame_parser.h"
 
 class CommunicationManager
 {
@@ -24,12 +25,16 @@ public:
     
     std::string receiveUART(int timeoutMs);
     
+    void processUART();
+
     void closeUART();
  
 private:
     std::string interfaceName_;
-    
+
     UARTDriver uart_;
+
+    UARTFrameParser uartParser_;
 };
 
 #endif

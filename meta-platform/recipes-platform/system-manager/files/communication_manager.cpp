@@ -6,6 +6,7 @@
 #include <arpa/inet.h>
 #include <net/if.h>
 #include <sys/socket.h>
+#include "uart_protocol.h"
 
 CommunicationManager::CommunicationManager(
     const std::string& interfaceName)
@@ -145,6 +146,45 @@ std::string CommunicationManager::receiveUART(int timeoutMs)
         reinterpret_cast<char*>(buffer),
         static_cast<size_t>(received)
     );
+}
+
+void CommunicationManager::processUART()
+{
+    if (!uart_.isOpen())
+        return;
+ 
+    uint8_t buffer[256] = {};
+ 
+    // Short timeout to avoid blocking System Manager.
+    ssize_t received = uart_.receive(
+        buffer,
+        sizeof(buffer),
+        10
+    );
+ 
+    if (received <= 0)
+        return;
+ 
+    auto frames = uartParser_.process(
+        buffer,
+        static_cast<size_t>(received)
+    );
+ 
+    for (const auto& frame : frames)
+    {
+        std::cout << "[COMM] UART Frame Received"
+                  << std::endl;
+ 
+        std::cout << "[COMM] Command: 0x"
+                  << std::hex
+                  << static_cast<int>(frame.command)
+                  << std::dec
+                  << std::endl;
+ 
+        std::cout << "[COMM] Payload Length: "
+                  << frame.payload.size()
+                  << std::endl;
+    }
 }
 
 void CommunicationManager::closeUART()
