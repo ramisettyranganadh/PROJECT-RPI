@@ -84,11 +84,23 @@ int main()
 
     if (performInitialization(communicationManager))
     {
-        currentMode = SystemMode::APPLICATION;
+    	currentMode = SystemMode::APPLICATION;
+ 
+    	// Initialize application UART.
+	if (communicationManager.initializeUART("/dev/serial0", 115200))
+	{
+		std::cout << "[SYSTEM] UART initialized successfully"
+                  << std::endl;
+    	}
+    	else
+    	{
+        	std::cerr << "[SYSTEM] WARNING: UART initialization failed"
+                  << std::endl;
+    	}
     }
     else
     {
-        currentMode = SystemMode::FAIL;
+    	currentMode = SystemMode::FAIL;
     }
 
     std::cout << "[SYSTEM] Mode: "

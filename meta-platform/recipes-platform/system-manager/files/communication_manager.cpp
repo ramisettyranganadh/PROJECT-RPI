@@ -92,3 +92,63 @@ void CommunicationManager::monitor() const
               << getIPAddress()
               << std::endl;
 }
+
+bool CommunicationManager::initializeUART(
+    const std::string& device,
+    int baudRate)
+{
+    if (!uart_.openPort(device, baudRate))
+    {
+        std::cerr << "[COMM] UART initialization failed: "
+                  << device << std::endl;
+        return false;
+    }
+
+    std::cout << "[COMM] UART initialized: "
+              << device
+              << " Baud: " << baudRate
+              << std::endl;
+
+    return true;
+}
+
+bool CommunicationManager::sendUART(const std::string& message)
+{
+    if (!uart_.isOpen())
+        return false;
+
+    ssize_t written = uart_.transmit(
+        reinterpret_cast<const uint8_t*>(message.data()),
+        message.size()
+    );
+
+    return written == static_cast<ssize_t>(message.size());
+}
+
+std::string CommunicationManager::receiveUART(int timeoutMs)
+{
+    if (!uart_.isOpen())
+        return "";
+
+    uint8_t buffer[256] = {};
+
+    ssize_t received = uart_.receive(
+        buffer,
+        sizeof(buffer),
+        timeoutMs
+    );
+
+    if (received <= 0)
+        return "";
+
+    return std::string(
+        reinterpret_cast<char*>(buffer),
+        static_cast<size_t>(received)
+    );
+}
+
+void CommunicationManager::closeUART()
+{
+    uart_.closePort();
+}
+

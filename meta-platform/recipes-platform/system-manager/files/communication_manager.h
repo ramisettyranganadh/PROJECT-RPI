@@ -2,6 +2,7 @@
 #define COMMUNICATION_MANAGER_H
 
 #include <string>
+#include "uart_driver.h"
 
 class CommunicationManager
 {
@@ -17,8 +18,18 @@ public:
 
     void monitor() const;
 
+    bool initializeUART(const std::string& device = "/dev/serial0", int baudRate = 115200);
+    
+    bool sendUART(const std::string& message);
+    
+    std::string receiveUART(int timeoutMs);
+    
+    void closeUART();
+ 
 private:
     std::string interfaceName_;
+    
+    UARTDriver uart_;
 };
 
 #endif
