@@ -1,5 +1,5 @@
 #include "uart_frame_parser.h"
- 
+#include <array> 
 #include <algorithm>
  
 std::vector<UARTFrame> UARTFrameParser::process(
@@ -16,25 +16,34 @@ std::vector<UARTFrame> UARTFrameParser::process(
     while (buffer_.size() >= 2)
     {
         // Find start-of-frame marker.
-        auto it = std::search(
-            buffer_.begin(),
-            buffer_.end(),
-            std::begin(std::array<uint8_t, 2>{
-                UARTProtocol::SOF1,
-                UARTProtocol::SOF2
-            }),
-            std::end(std::array<uint8_t, 2>{
-                UARTProtocol::SOF1,
-                UARTProtocol::SOF2
-            })
-        );
+	const std::array<uint8_t, 2> sof = {
+    		UARTProtocol::SOF1,
+    		UARTProtocol::SOF2
+	};
+
+	auto it = std::search(
+    		buffer_.begin(),
+    		buffer_.end(),
+    		sof.begin(),
+    		sof.end()
+	);
  
-        if (it == buffer_.end())
-        {
-            buffer_.clear();
-            break;
-        }
+	if (it == buffer_.end())
+	{
+    		// Preserve a possible first SOF byte across UART reads.
+    		if (!buffer_.empty() &&
+        		buffer_.back() == UARTProtocol::SOF1)
+    		{
+        		buffer_.assign(1, UARTProtocol::SOF1);
+    		}
+    		else
+    		{
+        		buffer_.clear();
+    		}
  
+    		break;
+	}
+
         buffer_.erase(buffer_.begin(), it);
  
         if (buffer_.size() < 5)
