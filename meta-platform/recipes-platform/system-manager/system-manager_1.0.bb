@@ -15,6 +15,8 @@ SRC_URI = " \
     file://uart_driver.h \
     file://uart_protocol.cpp \
     file://uart_protocol.h \
+    file://uart_frame_parser.cpp \
+    file://uart_frame_parser.h \
 "
 
 S = "${WORKDIR}"
@@ -32,6 +34,7 @@ do_compile() {
         ${S}/communication_manager.cpp \
         ${S}/uart_driver.cpp \
         ${S}/uart_protocol.cpp \
+        ${S}/uart_frame_parser.cpp \
         ${LDFLAGS} \
         -o system-manager
 }
