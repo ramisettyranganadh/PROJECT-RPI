@@ -2,6 +2,8 @@
 #define COMMUNICATION_MANAGER_H
 
 #include <string>
+#include <atomic>
+#include <thread>
 #include "uart_driver.h"
 #include "uart_frame_parser.h"
 
@@ -10,6 +12,8 @@ class CommunicationManager
 public:
     explicit CommunicationManager(
         const std::string& interfaceName = "eth0");
+
+    ~CommunicationManager();
 
     bool initialize();
 
@@ -27,14 +31,22 @@ public:
     
     void processUART();
 
+    bool startUARTReceiver();
+    
+    void stopUARTReceiver();
+
     void closeUART();
  
 private:
     std::string interfaceName_;
+    std::atomic<bool> uartRunning_{false};
+    std::thread uartThread_;
 
     UARTDriver uart_;
 
     UARTFrameParser uartParser_;
+
+    void uartReceiveLoop();
 };
 
 #endif

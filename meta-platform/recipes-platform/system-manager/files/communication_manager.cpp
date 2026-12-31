@@ -187,8 +187,57 @@ void CommunicationManager::processUART()
     }
 }
 
+bool CommunicationManager::startUARTReceiver()
+{
+    if (!uart_.isOpen())
+        return false;
+ 
+    if (uartRunning_)
+        return true;
+ 
+    uartRunning_ = true;
+ 
+    uartThread_ = std::thread(
+        &CommunicationManager::uartReceiveLoop,
+        this
+    );
+ 
+    std::cout << "[COMM] UART receiver started"
+              << std::endl;
+ 
+    return true;
+}
+ 
+void CommunicationManager::stopUARTReceiver()
+{
+    uartRunning_ = false;
+ 
+    if (uartThread_.joinable())
+        uartThread_.join();
+ 
+    std::cout << "[COMM] UART receiver stopped"
+              << std::endl;
+}
+ 
+void CommunicationManager::uartReceiveLoop()
+{
+    while (uartRunning_)
+    {
+        processUART();
+ 
+        std::this_thread::sleep_for(
+            std::chrono::milliseconds(10)
+        );
+    }
+}
+
 void CommunicationManager::closeUART()
 {
     uart_.closePort();
 }
 
+CommunicationManager::~CommunicationManager()
+{
+    stopUARTReceiver();
+    closeUART();
+}

@@ -91,6 +91,8 @@ int main()
 	{
 		std::cout << "[SYSTEM] UART initialized successfully"
                   << std::endl;
+		
+		communicationManager.startUARTReceiver();
     	}
     	else
     	{
@@ -120,7 +122,7 @@ int main()
             communicationManager.monitor();
 
 	    // Process UART messages.
-	    communicationManager.processUART();
+	    // communicationManager.processUART();
         }
 
         // Five-second monitoring interval.
@@ -135,5 +137,7 @@ int main()
     std::cout << "[SYSTEM] System Manager stopped"
               << std::endl;
 
+    communicationManager.stopUARTReceiver();
+    communicationManager.closeUART();
     return 0;
 }
