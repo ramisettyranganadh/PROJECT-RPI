@@ -370,6 +370,15 @@ bitbake rpi5-platform-image
 run on raspberry pi:
 uart-loopback-test
 
+run on ubuntu:
+ls -l /dev/ttyUSB* /dev/ttyACM* 2>/dev/null
+sudo apt install python3-serial
+python3 -c "import serial; print(serial.__version__)"
+ls -l /dev/ttyACM0
+groups
+sudo usermod -aG dialout ranganadh
+newgrp dialout
+
 --------------------------------------------------------------------------------------
 
 https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html
