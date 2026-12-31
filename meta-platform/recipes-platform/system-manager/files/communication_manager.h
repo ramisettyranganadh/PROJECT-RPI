@@ -3,6 +3,7 @@
 
 #include <string>
 #include <atomic>
+#include <cstdint>
 #include <thread>
 #include "uart_driver.h"
 #include "uart_frame_parser.h"
@@ -35,12 +36,19 @@ public:
     
     void stopUARTReceiver();
 
+    void printUARTStatistics() const;
+
     void closeUART();
  
 private:
     std::string interfaceName_;
     std::atomic<bool> uartRunning_{false};
     std::thread uartThread_;
+    std::atomic<uint64_t> uartRxBytes_{0};
+    std::atomic<uint64_t> uartTxBytes_{0};
+    std::atomic<uint64_t> uartValidFrames_{0};
+    std::atomic<uint64_t> uartRxErrors_{0};
+    std::atomic<uint64_t> uartTxErrors_{0};
 
     UARTDriver uart_;
 

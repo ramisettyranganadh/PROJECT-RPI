@@ -164,12 +164,27 @@ void CommunicationManager::processUART()
  
     if (received <= 0)
         return;
- 
+    if (received < 0)
+    {
+	    ++uartRxErrors_;
+	    return;
+    }
+    
+    if (received == 0)
+    {
+	    // Normal receive timeout, not an error.
+	    return;
+    }
+    
+    uartRxBytes_ += static_cast<uint64_t>(received);
+
     auto frames = uartParser_.process(
         buffer,
         static_cast<size_t>(received)
     );
- 
+
+    uartValidFrames_ += static_cast<uint64_t>(frames.size());
+
     for (const auto& frame : frames)
     {
         std::cout << "[COMM] UART Frame Received"
@@ -316,11 +331,34 @@ void CommunicationManager::handleUARTFrame(const UARTFrame& frame)
         encoded.size()
     );
 
+    if (sent > 0)
+    {
+    	uartTxBytes_ += static_cast<uint64_t>(sent);
+    }
+    
     if (sent != static_cast<ssize_t>(encoded.size()))
     {
-        std::cerr << "[COMM] UART response transmission failed"
-                  << std::endl;
+	    ++uartTxErrors_;
+	    
+	    std::cerr << "[COMM] UART response transmission failed"
+              << std::endl;
     }
+}
+
+void CommunicationManager::printUARTStatistics() const
+{
+    std::cout
+        << "[COMM][UART][STATS] RX Bytes: "
+        << uartRxBytes_.load()
+        << " TX Bytes: "
+        << uartTxBytes_.load()
+        << " Valid Frames: "
+        << uartValidFrames_.load()
+        << " RX Errors: "
+        << uartRxErrors_.load()
+        << " TX Errors: "
+        << uartTxErrors_.load()
+        << std::endl;
 }
 
 void CommunicationManager::closeUART()

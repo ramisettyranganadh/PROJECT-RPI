@@ -123,6 +123,9 @@ int main()
 
 	    // Process UART messages.
 	    // communicationManager.processUART();
+	    
+	    // Print UART Statistics
+	    communicationManager.printUARTStatistics();
         }
 
         // Five-second monitoring interval.
