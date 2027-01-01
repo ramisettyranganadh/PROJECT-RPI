@@ -402,7 +402,7 @@ bitbake-layers show-recipes qtbase
 bitbake -p
 vi conf/local.conf
 # Raspberry Pi 5 graphics support
-DISTRO_FEATURES:append = " opengl wayland"
+DISTRO_FEATURES:append = " opengl wayland pam"
 # Raspberry Pi graphics configuration
 VC4GRAPHICS = "1"
 # Qt 6 graphics support
