@@ -400,7 +400,18 @@ bitbake-layers add-layer ../meta-qt6
 bitbake-layers show-layers
 bitbake-layers show-recipes qtbase
 bitbake -p
-
+vi conf/local.conf
+# Raspberry Pi 5 graphics support
+DISTRO_FEATURES:append = " opengl wayland"
+# Raspberry Pi graphics configuration
+VC4GRAPHICS = "1"
+# Qt 6 graphics support
+PACKAGECONFIG:append:pn-qtbase = " eglfs gles2"
+bitbake -e qtbase | grep '^DISTRO_FEATURES='
+bitbake -e qtbase | grep '^PACKAGECONFIG='
+bitbake -e rpi-config | grep '^VC4GRAPHICS='
+bitbake-layers show-recipes qtdeclarative
+bitbake-layers show-recipes weston
 
 --------------------------------------------------------------------------------------
 
