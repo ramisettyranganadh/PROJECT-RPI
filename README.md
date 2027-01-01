@@ -380,6 +380,22 @@ sudo usermod -aG dialout ranganadh
 newgrp dialout
 python3 uart_pc_test.py /dev/ttyACM0
 
+STEP 12: Application QT Software Development
+
+git clone -b 6.8 \
+
+    https://code.qt.io/yocto/meta-qt6.git
+
+source poky/oe-init-build-env build-rpi5
+
+ls -l ../meta-qt6/conf/layer.conf
+
+grep -E 'LAYERSERIES_COMPAT|LAYERDEPENDS' \
+
+    ../meta-qt6/conf/layer.conf
+
+find ../meta-qt6 -name 'qtbase*.bb' -o -name 'qtdeclarative*.bb'
+
 --------------------------------------------------------------------------------------
 
 https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html
