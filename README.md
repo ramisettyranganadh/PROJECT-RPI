@@ -407,6 +407,7 @@ DISTRO_FEATURES:append = " opengl wayland pam"
 VC4GRAPHICS = "1"
 # Qt 6 graphics support
 PACKAGECONFIG:append:pn-qtbase = " eglfs gles2"
+PACKAGECONFIG:remove:pn-qtbase = "gl"
 bitbake -e qtbase | grep '^DISTRO_FEATURES='
 bitbake -e qtbase | grep '^PACKAGECONFIG='
 bitbake -e rpi-config | grep '^VC4GRAPHICS='
