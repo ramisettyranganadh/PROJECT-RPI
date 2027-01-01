@@ -396,6 +396,12 @@ grep -E 'LAYERSERIES_COMPAT|LAYERDEPENDS' \
 
 find ../meta-qt6 -name 'qtbase*.bb' -o -name 'qtdeclarative*.bb'
 
+bitbake-layers add-layer ../meta-qt6
+bitbake-layers show-layers
+bitbake-layers show-recipes qtbase
+bitbake -p
+
+
 --------------------------------------------------------------------------------------
 
 https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html
