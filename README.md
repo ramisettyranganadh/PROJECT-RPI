@@ -417,6 +417,148 @@ bitbake qtbase
 bitbake qtdeclarative
 bitbake weston
 
+cd ~/Ranganadh/Yocto/PROJECT-RPI
+mkdir -p meta-application/recipes-application/rpi5-gui/files
+vi meta-application/recipes-application/rpi5-gui/files/main.cpp
+#include <QGuiApplication>
+#include <QQmlApplicationEngine>
+#include <QUrl>
+
+int main(int argc, char *argv[])
+{
+    QGuiApplication app(argc, argv);
+
+    QQmlApplicationEngine engine;
+
+    engine.load(QUrl(QStringLiteral("qrc:/Main.qml")));
+
+    if (engine.rootObjects().isEmpty())
+        return -1;
+
+    return app.exec();
+}
+
+vi meta-application/recipes-application/rpi5-gui/files/Main.qml
+import QtQuick
+import QtQuick.Controls
+
+ApplicationWindow {
+    visible: true
+    width: 1280
+    height: 720
+    title: "Raspberry Pi 5 Platform Dashboard"
+
+    Rectangle {
+        anchors.fill: parent
+        color: "#101827"
+
+        Column {
+            anchors.centerIn: parent
+            spacing: 25
+
+            Text {
+                text: "Raspberry Pi 5"
+                color: "white"
+                font.pixelSize: 48
+                font.bold: true
+                anchors.horizontalCenter: parent.horizontalCenter
+            }
+
+            Text {
+                text: "Custom Yocto Linux Platform"
+                color: "#93c5fd"
+                font.pixelSize: 28
+                anchors.horizontalCenter: parent.horizontalCenter
+            }
+
+            Rectangle {
+                width: 450
+                height: 100
+                radius: 12
+                color: "#1e293b"
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "System Mode: APPLICATION"
+                    color: "#4ade80"
+                    font.pixelSize: 25
+                }
+            }
+
+            Rectangle {
+                width: 450
+                height: 100
+                radius: 12
+                color: "#1e293b"
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "Platform Software: RUNNING"
+                    color: "#4ade80"
+                    font.pixelSize: 25
+                }
+            }
+        }
+    }
+}
+
+vi meta-application/recipes-application/rpi5-gui/files/CMakeLists.txt
+cmake_minimum_required(VERSION 3.16)
+
+project(rpi5-gui VERSION 1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Qt6 REQUIRED COMPONENTS Quick)
+
+qt_standard_project_setup()
+
+qt_add_executable(rpi5-gui
+    main.cpp
+)
+
+qt_add_resources(rpi5-gui "qml_resources"
+    PREFIX "/"
+    FILES
+        Main.qml
+)
+
+target_link_libraries(rpi5-gui
+    PRIVATE Qt6::Quick
+)
+
+install(TARGETS rpi5-gui
+    RUNTIME DESTINATION bin
+)
+
+vi meta-application/recipes-application/rpi5-gui/rpi5-gui_1.0.bb
+SUMMARY = "Raspberry Pi 5 Qt Quick Dashboard"
+DESCRIPTION = "Qt 6 QML GUI for the custom Raspberry Pi 5 platform"
+LICENSE = "CLOSED"
+
+SRC_URI = " \
+    file://CMakeLists.txt \
+    file://main.cpp \
+    file://Main.qml \
+"
+
+S = "${WORKDIR}"
+
+inherit qt6-cmake
+
+DEPENDS = "qtbase qtdeclarative"
+
+RDEPENDS:${PN} += " \
+    qtbase \
+    qtdeclarative \
+"
+
+cd ~/Ranganadh/Yocto/PROJECT-RPI
+source poky/oe-init-build-env build-rpi5
+bitbake-layers show-recipes rpi5-gui
+bitbake rpi5-gui
+
 --------------------------------------------------------------------------------------
 
 https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html
