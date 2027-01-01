@@ -412,6 +412,9 @@ bitbake -e qtbase | grep '^PACKAGECONFIG='
 bitbake -e rpi-config | grep '^VC4GRAPHICS='
 bitbake-layers show-recipes qtdeclarative
 bitbake-layers show-recipes weston
+bitbake qtbase
+bitbake qtdeclarative
+bitbake weston
 
 --------------------------------------------------------------------------------------
 
