@@ -429,6 +429,14 @@ source poky/oe-init-build-env build-rpi5
 bitbake-layers show-recipes rpi5-gui
 bitbake rpi5-gui
 
+Run on Raspberry Pi:
+which rpi5-gui
+which weston
+systemctl status weston --no-pager
+ls -l /dev/dri/
+echo $XDG_RUNTIME_DIR
+echo $WAYLAND_DISPLAY
+
 --------------------------------------------------------------------------------------
 
 https://docs.yoctoproject.org/brief-yoctoprojectqs/index.html
