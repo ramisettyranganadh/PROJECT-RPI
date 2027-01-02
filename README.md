@@ -422,7 +422,7 @@ mkdir -p meta-application/recipes-application/rpi5-gui/files
 vi meta-application/recipes-application/rpi5-gui/files/main.cpp
 vi meta-application/recipes-application/rpi5-gui/files/Main.qml
 vi meta-application/recipes-application/rpi5-gui/files/CMakeLists.txt
-vi meta-application/recipes-application/rpi5-gui/rpi5-gui_1.0.bb
+vi meta-application/recipes-application/rpi5-gui/rpi5-gui_1.1.bb
 
 cd ~/Ranganadh/Yocto/PROJECT-RPI
 source poky/oe-init-build-env build-rpi5
@@ -557,3 +557,45 @@ framebuffer and touchscreen before launching. Check it after boot with:
 systemctl status rpi5-gui-tft.service --no-pager
 ls -l /dev/fb* /dev/input/tft-touch
 ```
+
+Tap the **Touch test** area on the TFT. The dashboard should display the
+touch coordinates and place a marker at the detected location. This provides
+a basic input/orientation check; it does not replace verifying all corners of
+the panel after flashing.
+
+## Qt Dashboard updates over Ethernet
+
+The image includes `rpi5-dashboard-updater`, which updates only the Qt GUI RPM
+over HTTPS. The update endpoint is intentionally left unset until an update
+server is available. Configure the target's
+`/etc/rpi5-dataloader.conf`:
+
+```ini
+MANIFEST_URL=https://updates.example.com/rpi5-gui.json
+```
+
+Serve a JSON manifest and the RPM from the same HTTPS origin. The certificate
+must be trusted by the device. `version` must match the RPM's
+`VERSION-RELEASE`; `sha256` is the RPM's SHA-256 digest:
+
+```json
+{
+  "package": "rpi5-gui",
+  "version": "1.1-r0",
+  "url": "https://updates.example.com/rpi5-gui-1.1-r0.cortexa76.rpm",
+  "sha256": "64-character-hex-sha256-of-the-rpm"
+}
+```
+
+On the target, use **Check for updates** and then **Install**. The update
+service validates HTTPS, same-origin artifact hosting, the digest, and RPM
+name/version before installation, then restarts the HDMI and TFT dashboard
+services. Check the service log with:
+
+```sh
+systemctl status rpi5-dashboard-updater.service --no-pager
+journalctl -b -u rpi5-dashboard-updater.service --no-pager
+```
+
+This flow updates the dashboard package only; it is not intended for whole-OS
+updates and does not provide A/B rollback.

@@ -1,41 +1,51 @@
-This README file contains information on the contents of the meta-dataloader layer.
+meta-dataloader
+===============
 
-Please see the corresponding sections below for details.
+This layer provides an HTTPS updater for the `rpi5-gui` Yocto RPM. It does not
+update the operating system image. The updater runs as a root-owned systemd
+service and accepts requests only over a Unix socket accessible to the `weston`
+user/group.
 
-Dependencies
-============
+Configuration
+-------------
 
-  URI: <first dependency>
-  branch: <branch name>
+Set `MANIFEST_URL` in `/etc/rpi5-dataloader.conf` on the target to an HTTPS
+manifest URL. The server certificate must chain to a CA trusted by the image.
+The manifest and RPM must be served from the same HTTPS origin. URLs with
+credentials, query strings, or fragments are rejected.
 
-  URI: <second dependency>
-  branch: <branch name>
+The manifest format is:
 
-  .
-  .
-  .
+```json
+{
+  "package": "rpi5-gui",
+  "version": "1.1-r0",
+  "url": "https://updates.example.com/rpi5-gui-1.1-r0.cortexa76.rpm",
+  "sha256": "64-character-hex-sha256-of-the-rpm"
+}
+```
 
-Patches
-=======
+`version` must match the RPM's `VERSION-RELEASE`. The HTTPS manifest provides
+the trust boundary; the artifact is also checked against its SHA-256 digest
+and inspected to ensure it is an `rpi5-gui` RPM of the declared version before
+installation. RPM is invoked without dependency or signature bypass flags.
 
-Please submit any patches against the meta-dataloader layer to the xxxx mailing list (xxxx@zzzz.org)
-and cc: the maintainer:
+The dashboard's **Check for updates** and **Install** controls communicate with
+the updater through `/run/rpi5-dashboard-updater/control.sock`. The updater
+installs the validated RPM and restarts the running HDMI/TFT GUI services.
+Update status is available in the dashboard and in:
 
-Maintainer: XXX YYYYYY <xxx.yyyyyy@zzzzz.com>
+```sh
+systemctl status rpi5-dashboard-updater.service --no-pager
+journalctl -b -u rpi5-dashboard-updater.service --no-pager
+cat /var/lib/rpi5-dashboard-updater/status.json
+```
 
-Table of Contents
-=================
+The package-only mechanism is not an A/B update system and does not provide
+automatic recovery from an application regression. Use a dedicated A/B
+framework for whole-image upgrades.
 
-  I. Adding the meta-dataloader layer to your build
- II. Misc
+Layer compatibility
+-------------------
 
-
-I. Adding the meta-dataloader layer to your build
-=================================================
-
-Run 'bitbake-layers add-layer meta-dataloader'
-
-II. Misc
-========
-
---- replace with specific information about the meta-dataloader layer ---
+This layer is compatible with the Yocto Scarthgap release.

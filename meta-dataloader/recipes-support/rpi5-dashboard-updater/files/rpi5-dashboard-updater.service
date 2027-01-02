@@ -1,0 +1,19 @@
+[Unit]
+Description=Raspberry Pi dashboard package updater
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+RuntimeDirectory=rpi5-dashboard-updater
+RuntimeDirectoryMode=0755
+StateDirectory=rpi5-dashboard-updater
+StateDirectoryMode=0755
+ExecStart=/usr/bin/rpi5-dashboard-updater
+Restart=on-failure
+RestartSec=2
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

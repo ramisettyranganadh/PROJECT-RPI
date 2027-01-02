@@ -5,6 +5,8 @@ LICENSE = "CLOSED"
 SRC_URI = " \
     file://CMakeLists.txt \
     file://main.cpp \
+    file://dashboardupdater.h \
+    file://dashboardupdater.cpp \
     file://Main.qml \
     file://rpi5-gui.service \
     file://start-rpi5-gui.sh \
@@ -57,6 +59,7 @@ do_install:append() {
 FILES:${PN} += " \
     ${bindir}/start-rpi5-gui.sh \
     ${bindir}/start-rpi5-gui-tft.sh \
+    ${bindir}/rpi5-gui \
     ${systemd_system_unitdir}/rpi5-gui.service \
     ${systemd_system_unitdir}/rpi5-gui-tft.service \
     ${sysconfdir}/udev/rules.d/70-rpi5-tft-touch.rules \

@@ -5,7 +5,8 @@ LICENSE = "MIT"
 
 require recipes-core/images/core-image-base.bb
 
-IMAGE_INSTALL:append = " system-manager ethernet-config uart-loopback-test"
+IMAGE_FEATURES:append = " package-management"
+IMAGE_INSTALL:append = " system-manager ethernet-config uart-loopback-test rpi5-dashboard-updater"
 IMAGE_INSTALL:append = " \
     rpi5-gui \
     weston \
