@@ -94,13 +94,17 @@ STEP 4: Initialize the Yocto Build Environment
 
 ```sh
 source poky/oe-init-build-env build-rpi5
-cp -n ../config/bblayers.conf.sample conf/bblayers.conf
-cp -n ../config/local.conf conf/local.conf
+cp ../config/bblayers.conf.sample conf/bblayers.conf
+cp ../config/local.conf conf/local.conf
 ```
 
-The repository ignores `build-rpi5/`; its generated configuration, downloads,
-and build artifacts should not be committed. The checked-in layer list uses
-`${TOPDIR}`-relative paths rather than a developer-specific absolute path.
+These copy commands are for a fresh `build-rpi5/` directory; they replace the
+default configuration created by `oe-init-build-env`. For an existing build,
+preserve your local settings and merge the layer entries from the sample as
+needed. The repository ignores `build-rpi5/`; its generated configuration,
+downloads, and build artifacts should not be committed. The checked-in layer
+list uses `${TOPDIR}`-relative paths rather than a developer-specific absolute
+path.
 
 Confirm all expected layers are visible:
 
