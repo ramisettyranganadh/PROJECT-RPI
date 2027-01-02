@@ -66,78 +66,59 @@ for tool in git gcc make python3 tar wget gawk \
     fi
 done
 
-STEP 3: Download Yocto Scarthgap
+STEP 3: Clone the project and pinned Yocto layers
 
-cd ~/Ranganadh/Yocto/PROJECT-RPI
-git clone -b scarthgap https://git.yoctoproject.org/poky
-ls -l poky
+The upstream layer repositories are tracked as Git submodules at tested
+commits. The application, platform, bootloader, and dataloader layers are
+tracked directly in this repository.
 
-SHELL>
-echo "========== POKY VERSION =========="
-git -C poky branch --show-current
+For a new checkout:
 
-echo "========== POKY COMMIT =========="
-git -C poky log -1 --oneline
+```sh
+git clone --recurse-submodules \
+    https://github.com/ramisettyranganadh/PROJECT-RPI.git PROJECT-RPI
+cd PROJECT-RPI
+```
 
-echo "========== BUILD SCRIPT =========="
-ls -l poky/oe-init-build-env
+For an existing checkout:
 
-STEP 4: Download Raspberry Pi 5 BSP and OpenEmbedded Layers
+```sh
+git submodule update --init --recursive
+```
 
-cd ~/Ranganadh/Yocto/PROJECT-RPI
-git clone -b scarthgap \
-https://github.com/agherzan/meta-raspberrypi.git
-git clone -b scarthgap \
-https://github.com/openembedded/meta-openembedded.git
+Do not separately clone the submodule directories. Their commit IDs are pinned
+by the project, so use `git submodule update --init --recursive` rather than
+`git submodule update --remote` for a reproducible build.
 
-SHELL>
-echo "========== RASPBERRY PI BSP =========="
-git -C meta-raspberrypi branch --show-current
-git -C meta-raspberrypi log -1 --oneline
+STEP 4: Initialize the Yocto Build Environment
 
-echo "========== OPENEMBEDDED =========="
-git -C meta-openembedded branch --show-current
-git -C meta-openembedded log -1 --oneline
-
-ls meta-raspberrypi/conf/machine/ | grep raspberrypi5
-raspberrypi5.conf
-MACHINE = "raspberrypi5"
-
-STEP 5: Initialize the Yocto Build Environment
-cd ~/Ranganadh/Yocto/PROJECT-RPI
+```sh
 source poky/oe-init-build-env build-rpi5
-vi conf/local.conf
+cp -n ../config/bblayers.conf.sample conf/bblayers.conf
+cp -n ../config/local.conf conf/local.conf
+```
 
-Update or Add the below at the end of the File:
-MACHINE = "raspberrypi5"
-# Raspberry Pi 5 configuration
-INIT_MANAGER = "systemd"
-# Generate a bootable disk image
-#IMAGE_FSTYPES:append = " wic.bz2"
-# Build parallelism
-BB_NUMBER_THREADS = "16"
-PARALLEL_MAKE = "-j 16"
-LICENSE_FLAGS_ACCEPTED:append = " synaptics-killswitch"
-BB_GENERATE_MIRROR_TARBALLS = "1"
-SOURCE_MIRROR_URL ?= "http://yoctoproject.org"
-INHERIT += "own-mirrors"
-# Root filesystem size: 8 GiB
-IMAGE_ROOTFS_SIZE = "8388608"
-# Root filesystem overhead
-IMAGE_OVERHEAD_FACTOR = "1.0"
+The repository ignores `build-rpi5/`; its generated configuration, downloads,
+and build artifacts should not be committed. The checked-in layer list uses
+`${TOPDIR}`-relative paths rather than a developer-specific absolute path.
 
-SHELL>
-bitbake-layers add-layer ../meta-raspberrypi
-bitbake-layers add-layer ../meta-openembedded/meta-oe
-bitbake-layers add-layer ../meta-openembedded/meta-python
-bitbake-layers add-layer ../meta-openembedded/meta-networking
-bitbake-layers add-layer ../meta-openembedded/meta-multimedia
+Confirm all expected layers are visible:
+
+```sh
 bitbake-layers show-layers
-bitbake -e core-image-base | grep '^MACHINE='
-bitbake -e core-image-base | grep '^INIT_MANAGER='
-bitbake -e core-image-base | grep '^IMAGE_FSTYPES='
-bitbake -e core-image-base | grep '^IMAGE_ROOTFS_SIZE='
-bitbake -e core-image-base | grep '^IMAGE_OVERHEAD_FACTOR='
+```
+
+`meta-raspberrypi` provides the `raspberrypi5` machine configuration. The
+tracked platform layer enables the LCDWiki 3.5-inch SPI TFT overlay and the
+application layer configures the mirrored Qt dashboard and touch input.
+
+STEP 5: Verify the build configuration
+
+```sh
+bitbake -e rpi5-platform-image | grep '^MACHINE='
+bitbake -e rpi5-platform-image | grep '^INIT_MANAGER='
+bitbake -e rpi5-platform-image | grep '^IMAGE_ROOTFS_SIZE='
+```
 
 STEP 6: Build Your First Raspberry Pi 5 Linux OS
 bitbake -p
@@ -382,9 +363,8 @@ python3 uart_pc_test.py /dev/ttyACM0
 
 STEP 12: Application QT Software Development
 
-git clone -b 6.8 \
-
-    https://code.qt.io/yocto/meta-qt6.git
+`meta-qt6` is already pinned as a project submodule and included by
+`config/bblayers.conf.sample`.
 
 source poky/oe-init-build-env build-rpi5
 
@@ -396,7 +376,6 @@ grep -E 'LAYERSERIES_COMPAT|LAYERDEPENDS' \
 
 find ../meta-qt6 -name 'qtbase*.bb' -o -name 'qtdeclarative*.bb'
 
-bitbake-layers add-layer ../meta-qt6
 bitbake-layers show-layers
 bitbake-layers show-recipes qtbase
 bitbake -p

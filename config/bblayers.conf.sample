@@ -1,0 +1,22 @@
+# POKY_BBLAYERS_CONF_VERSION is increased when bblayers.conf changes
+# incompatibly.
+POKY_BBLAYERS_CONF_VERSION = "2"
+
+BBPATH = "${TOPDIR}"
+BBFILES ?= ""
+
+BBLAYERS ?= " \
+  ${TOPDIR}/../poky/meta \
+  ${TOPDIR}/../poky/meta-poky \
+  ${TOPDIR}/../poky/meta-yocto-bsp \
+  ${TOPDIR}/../meta-raspberrypi \
+  ${TOPDIR}/../meta-openembedded/meta-oe \
+  ${TOPDIR}/../meta-openembedded/meta-python \
+  ${TOPDIR}/../meta-openembedded/meta-networking \
+  ${TOPDIR}/../meta-openembedded/meta-multimedia \
+  ${TOPDIR}/../meta-platform \
+  ${TOPDIR}/../meta-bootloader \
+  ${TOPDIR}/../meta-dataloader \
+  ${TOPDIR}/../meta-application \
+  ${TOPDIR}/../meta-qt6 \
+  "
