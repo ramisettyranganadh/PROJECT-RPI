@@ -1,16 +1,20 @@
 [Unit]
 Description=Raspberry Pi 5 Qt GUI Application
 Requires=weston.service
-After=weston.service system-manager.service
+After=weston.service
  
 [Service]
 Type=simple
+User=weston
+Group=weston
 Environment=QT_QPA_PLATFORM=wayland
-Environment=XDG_RUNTIME_DIR=/run/user/0
 Environment=WAYLAND_DISPLAY=/run/wayland-0
-ExecStart=/usr/bin/rpi5-gui
+Environment=LANG=C.UTF-8
+
+ExecStart=/usr/bin/start-rpi5-gui.sh
+
 Restart=always
-RestartSec=3
- 
+RestartSec=5
+
 [Install]
 WantedBy=multi-user.target
