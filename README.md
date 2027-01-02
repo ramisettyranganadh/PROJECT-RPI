@@ -541,3 +541,19 @@ sudo apt install build-essential chrpath cpio debianutils diffstat file gawk gcc
 2. scp ranganadh@192.168.1.5:myfile.txt
 
 https://www.raspberrypi.com/documentation/computers/linux_kernel.html#building
+
+## LCDWiki MPI3501 3.5-inch SPI TFT with HDMI
+
+The `rpi5-platform-image` enables SPI and the PiScreen ILI9486/XPT2046 overlay
+while retaining VC4 KMS for HDMI. The same Qt dashboard runs on HDMI through
+Wayland and on the TFT through LinuxFB; the XPT2046 touch input is routed to
+the TFT instance.
+
+Build and flash the complete `rpi5-platform-image` to apply the boot overlay,
+touch rule, and `rpi5-gui-tft.service`. The TFT service waits for the ILI9486
+framebuffer and touchscreen before launching. Check it after boot with:
+
+```sh
+systemctl status rpi5-gui-tft.service --no-pager
+ls -l /dev/fb* /dev/input/tft-touch
+```

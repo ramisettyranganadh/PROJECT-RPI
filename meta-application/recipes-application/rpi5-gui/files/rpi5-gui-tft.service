@@ -1,0 +1,16 @@
+[Unit]
+Description=Raspberry Pi 5 Qt GUI on SPI TFT
+Requires=weston.service
+After=weston.service
+
+[Service]
+Type=simple
+User=weston
+Group=weston
+Environment=LANG=C.UTF-8
+ExecStart=/usr/bin/start-rpi5-gui-tft.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
